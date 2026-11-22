@@ -17,7 +17,7 @@ This is a code-navigation and safety guide, not project history. Product context
 - Ground career claims, metrics, contribution levels, and disclosure scope in Career-Hub; record unresolved claims in the project wiki.
 - Keep `data/portfolio.ts` as the single site-content source; never hardcode portfolio facts, metrics, or metadata in UI components. Document title, meta description, and Open Graph identity copy live on `profile`.
 - Preserve required fields and valid relationships in the exported data model.
-- Preserve the established five-project order unless explicitly requested otherwise.
+- Preserve the established six-project order (`anti-spoofing-ai`, `ubio-n-face-pro`, `fisherlotto`, `plocare`, `renew-smartset`, `smartset`) unless explicitly requested otherwise.
 
 ### UI & App Router
 - Preserve static generation (`generateStaticParams`) for every `app/projects/[id]` route; do not depend on unavailable runtime data.

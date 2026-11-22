@@ -61,17 +61,17 @@ export type Experience = {
 
 export const profile = {
   name: "이원정",
-  title: "AI-Native Android Developer",
+  title: "온디바이스 AI를 제품에 올리는 Android 개발자",
   currentCompany: "(주)유니온바이오메트릭스 재직 중",
-  email: "sumastra@naver.com",
+  email: "won9964@gmail.com",
   metaDescription:
-    "온디바이스 AI(Edge ML), Android 애플리케이션, 하드웨어 연동, Clean Architecture 기반 개발 포트폴리오",
+    "온디바이스 AI 모델 개발·NPU 배포와 Android 애플리케이션 아키텍처 기반 개발 포트폴리오",
   ogDescription:
-    "AI 모델을 직접 설계하여 임베디드 NPU에 배포하고 Android 애플리케이션 및 클라이언트 아키텍처를 구축하는 엔지니어링 포트폴리오",
+    "온디바이스 AI 모델을 직접 개발·양자화해 임베디드 NPU에 배포하고 Android 추론 SDK와 클라이언트 아키텍처를 구축하는 엔지니어링 포트폴리오",
   summary:
-    "AI 모델 설계부터 임베디드 NPU 배포와 Android 앱 아키텍처까지 직접 구현하는\nAI-Native Android 개발자",
+    "출입통제 단말기용 안티스푸핑 모델 학습·INT8 양자화·NPU 배포부터\nAndroid 추론 SDK와 앱 아키텍처까지 구현하는 개발자",
   aboutBody:
-    "온디바이스 딥러닝(Edge ML) 파이프라인 수립과 INT8 양자화, NPU 실기기 추론 최적화 경험을 보유하고 있으며, AIDL IPC·NFC·단말 프로토콜 등의 시스템 연동 및 Kotlin/Compose 기반 Clean Architecture 전환 경험을 바탕으로 하드웨어와 소프트웨어의 경계를 안정적으로 연결합니다",
+    "온디바이스 딥러닝(Edge ML) 파이프라인 수립과 INT8 양자화, NPU 실기기 추론 최적화 경험을 보유하고 있으며, AIDL IPC·NFC·단말 프로토콜 등의 하드웨어·시스템 연동 및 Kotlin/Compose·KMP 기반 클라이언트 아키텍처 전환 경험을 바탕으로 모델과 제품 앱을 안정적으로 연결합니다",
   workflowTitle: "How I Work",
   aiWorkflow: [
     {
@@ -94,9 +94,9 @@ export const profile = {
 };
 
 export const coreStrengths = [
-  "온디바이스 AI (Edge ML 모델 학습, INT8 양자화, NPU 실기기 배포)",
-  "하드웨어 및 시스템 연동 (AIDL IPC, NFC, 단말 프로토콜, EAP-TLS)",
-  "AI 주도 엔지니어링 & 원인 분석 (SDK·앱 회귀 테스트, 아키텍처 전환)"
+  "온디바이스 AI 모델 개발 (데이터셋 설계, 고정 split 누수 검사, INT8 양자화, NPU 실기기 배포)",
+  "NPU 양자화·배포와 Android 추론 SDK (ArcFace 31/31 NPU 위임, :vision AAR 모듈화)",
+  "하드웨어·시스템 연동 및 아키텍처 전환 (AIDL IPC, NFC, EAP-TLS, Kotlin·Compose·KMP)"
 ];
 
 export const skillGroups = [
@@ -118,6 +118,8 @@ export const skillGroups = [
       "Kotlin",
       "Java",
       "Jetpack Compose",
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
       "Android SDK",
       "WorkManager",
       "CameraX"
@@ -130,6 +132,8 @@ export const skillGroups = [
       "Multi-module",
       "Orbit MVI",
       "Hilt",
+      "Koin",
+      "Ktor",
       "Room",
       "Repository Pattern"
     ]
@@ -157,9 +161,10 @@ export const skillGroups = [
 ];
 
 const projectOrder = [
-  "ubio-n-face-pro",
   "anti-spoofing-ai",
+  "ubio-n-face-pro",
   "fisherlotto",
+  "plocare",
   "renew-smartset",
   "smartset"
 ];
@@ -238,9 +243,9 @@ export const projects: Project[] = ([
         challenge:
           "프레임별 모델 출력과 제품 인증 판정을 구분하고 IR 조명 안정화 이후의 입력으로 판정해야 하는 과제 존재",
         solution:
-          "Vision SDK/AAR의 create·infer API를 제품 앱 기능 브랜치에 연동하여 IR 400ms 안정화 후 3프레임 평균 판정을 제품 호스트 흐름에 적용",
+          "내부 Maven(0.2.0@aar, 로컬 0.2.1 후보 검증)으로 배포한 Vision SDK(VisionEngine·inferSession)를 제품 앱 기능 브랜치에 연동해 IR 안정화 후 3프레임 평균 판정을 호스트 흐름에 적용",
         outcome:
-          "2026-10-02 제품 앱 기능 브랜치에서 실기기 기본 동작 확인\n세부 검증 진행 중이며 7차 릴리즈 완료나 최종 안티스푸핑 검수를 뜻하지 않음"
+          "제품 앱 기능 브랜치에서 실기기 기본 동작 확인(2026-10-02, 10-23)\n0.2.0/0.2.1 컴파일·프로바이더 테스트·APK 자산 일치 확인 완료, 세부 실기기 체크리스트와 main 병합은 진행 중"
       },
       {
         title: "AIDL IPC 기반 외부 앱 연동 인터페이스 정비",
@@ -335,7 +340,7 @@ export const projects: Project[] = ([
     ],
     outcomes: [
       "공개 GitHub 코드로 확인 가능한 모바일 클라이언트와 전용 백엔드의 End-to-End 아키텍처 확보",
-      "Google Play Closed Testing(v0.0.7)에서 결제·구독 만료·FCM 흐름 실기기 검증\n결제 영수증 계정 귀속 보완 후 v0.0.8 Google Play 프로덕션 출시 (2026-10)"
+      "Google Play Closed Testing(v0.0.7)에서 결제·구독 만료·FCM 흐름 실기기 검증\n결제 영수증 계정 귀속 보완 후 v0.0.8 출시(2026-10)에 이어 판매자 표기와 약관 URL을 반영한 v0.0.9 프로덕션 100% 출시(2026-11)"
     ],
     evidence: [
       "FisherLotto Android GitHub: https://github.com/E1jeong/FisherLotto",
@@ -357,7 +362,7 @@ export const projects: Project[] = ([
       "GitHub Actions를 통한 빌드/배포 자동화 및 Gabia PM2 운영 파이프라인 구축"
     ],
     result:
-      "Android 앱·서버·인증·결제·푸시·CI/CD를 직접 설계하고 Google Play Closed Testing(v0.0.7)에서 결제·구독 만료·FCM 흐름을 실기기로 검증\n결제 영수증 계정 귀속을 보완해 v0.0.8을 Google Play 프로덕션에 출시 (2026-10)\n당첨 번호 자동 수집은 2026-09-19부터 4주 연속 성공",
+      "Android 앱·서버·인증·결제·푸시·CI/CD를 직접 설계하고 Google Play Closed Testing(v0.0.7)에서 결제·구독 만료·FCM 흐름을 실기기로 검증\n결제 영수증 계정 귀속을 보완해 v0.0.8을 프로덕션에 출시(2026-10)한 뒤 판매자 표기와 약관 URL을 반영한 v0.0.9까지 프로덕션 100% 배포 완료(2026-11)\n당첨 번호 자동 수집은 2026-09-19부터 4주 연속 성공",
     metrics: [
       {
         label: "모듈 아키텍처",
@@ -426,6 +431,119 @@ export const projects: Project[] = ([
     publicDisclosure: "GitHub 공개 저장소를 통해 전체 소스 코드와 API 설계 확인 가능"
   },
   {
+    id: "plocare",
+    name: "PloCare",
+    summary:
+      "물 사용량 추정 기반 정수기 필터 케어 서비스를 Kotlin/Compose Multiplatform으로 구현한 소비자·파트너 4탭 IoT 케어 앱",
+    period: "2026.08 - 현재",
+    type: "Android Mobile",
+    role: "KMP 앱 설계·구현 및 추론 모델 담당 (앱 UI·도메인 구현, 모델 미구현 / 백엔드·펌웨어 별도)",
+    contribution: "앱·추론 모델 범위 100% (현재 앱 UI·도메인 구현, 실센서·백엔드·모델 연동 전)",
+    stack: [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Ktor",
+      "Koin",
+      "Multiplatform Settings",
+      "CameraX",
+      "ML Kit",
+      "Kakao Map SDK",
+      "Google Credential Manager"
+    ],
+    highlights: [
+      "Consumer 4탭(대시보드·필터·리포트·마이페이지)과 Partner 4탭(업무·방문 관리·재고 관리·마이페이지) 공유 KMP UI 구현",
+      "CameraX + ML Kit 바코드/QR 스캔 기반 4단계 인라인 설정 위저드 및 Kakao Map·Credential Manager 플랫폼 브리지 구축",
+      "Galaxy S23 실기기 로그인·지도·화면 전환 확인 및 Kotlin/Wasm 라이브 웹 데모(plocare.senplo.kr) 배포"
+    ],
+    outcomes: [
+      "Android·iOS·Desktop·Wasm 웹을 하나의 공유 UI/도메인 코드베이스로 구축\n실시간 BLE·백엔드·모델은 연동 전 단계",
+      "Galaxy S23 실기기 UI·로그인·지도 확인 및 Kotlin/Wasm 웹 데모 배포 확인 (2026-11-21–22)"
+    ],
+    evidence: [
+      "PloCare GitHub: https://github.com/E1jeong/plocare",
+      "PloCare Web Demo: https://e1jeong.github.io/plocare/demo/ (plocare.senplo.kr)",
+      ":shared:jvmTest 및 :desktopApp:compileKotlin 통과, Galaxy S23 실기기 확인 기록"
+    ],
+    confidence: "git",
+    background:
+      "정수기 필터의 정량 교체 시점을 안내하고 방문 기사(Partner)의 작업·재고·경로를 통합 관리하기 위해 Android·iOS·Desktop·Wasm 웹을 하나의 공유 코드베이스로 설계한 프로젝트\n실센서 하드웨어, 백엔드 영속성, 추론 모델은 별도 개발·연동 대기 단계",
+    problem:
+      "소비자와 파트너 두 역할의 4탭 흐름과 로컬 필터 수명 계산 로직을 KMP 공통 계층에서 공유하면서, 카메라·지도·로그인 같은 플랫폼 고유 기능은 브리지로 분리하고 실기기·웹 데모로 선행 검증해야 하는 과제 존재",
+    actions: [
+      "Ktor·Koin·Multiplatform Settings 기반 공유 UI/도메인 아키텍처 구성",
+      "Consumer 4탭(미등록 대시보드 포함) 및 Partner 4탭 UI 구현",
+      "CameraX + ML Kit 인라인 카메라 4단계 설정 위저드 구축",
+      "Google Credential Manager 로그인 및 Kakao Map SDK v2 플랫폼 브리지 연동",
+      "Kotlin/Wasm 브라우저 타깃(webApp) 및 GitHub Actions 웹 데모 배포 파이프라인 구성"
+    ],
+    result:
+      ":shared:jvmTest와 :desktopApp:compileKotlin 통과 및 Galaxy S23 실기기에서 로그인·지도 마커·Consumer/Partner 화면 전환·설정 위저드 확인\nKotlin/Wasm 라이브 웹 데모(plocare.senplo.kr) 배포 완료\n실시간 BLE/센서 텔레메트리·백엔드 영속성·추론 모델 배포는 연동 전 진행 중",
+    metrics: [
+      {
+        label: "공유 KMP 셸",
+        value: "4+4 Tab",
+        description: "Consumer 4탭 · Partner 4탭 UI 구현"
+      },
+      {
+        label: "멀티플랫폼 타깃",
+        value: "4 Targets",
+        description: "Android · iOS · Desktop · Wasm 웹 데모"
+      },
+      {
+        label: "공개 범위",
+        value: "Code + Demo",
+        description: "GitHub 공개 코드 및 라이브 웹 데모"
+      }
+    ],
+    repositories: [
+      {
+        name: "plocare",
+        role: "Kotlin/Compose Multiplatform 공유 앱·도메인·플랫폼 브리지 및 Wasm 웹 데모",
+        disclosure: "GitHub 코드 및 웹 데모(plocare.senplo.kr) 공개 가능 (아키텍처 다이어그램·스크린샷 제외)",
+        url: "https://github.com/E1jeong/plocare"
+      }
+    ],
+    features: [
+      {
+        title: "Consumer · Partner 공유 KMP 4탭 아키텍처 및 Light UI 시스템",
+        description:
+          "소비자와 방문 기사 역할을 단일 Compose Multiplatform 코드베이스와 Figma 기반 디자인 시스템으로 통합 구성",
+        challenge:
+          "두 사용자 역할의 화면 구조와 상태 흐름을 한 프로젝트에서 관리하면서 Android·iOS·Desktop·Web 전반에서 일관된 테마와 내비게이션을 유지해야 하는 과제 존재",
+        solution:
+          "shared 모듈에 Consumer 4탭(대시보드·필터·리포트·마이페이지, 미등록 대시보드 포함)과 Partner 4탭(업무·방문 관리·재고 관리·마이페이지) 내비게이션 그래프를 분리하고, Koin DI와 fixture 기반 필터 수명·리포트 도메인 로직을 구성",
+        outcome:
+          ":shared:jvmTest와 :desktopApp:compileKotlin 통과 및 Galaxy S23 실기기·Wasm 웹 데모에서 전체 탭 전환 확인"
+      },
+      {
+        title: "4단계 인라인 카메라 설정 위저드 및 플랫폼 브리지 분리",
+        description:
+          "기기 등록용 QR/바코드 스캔, Google 로그인, 방문 경로 지도 같은 OS 종속 기능을 expect/actual 브리지로 격리",
+        challenge:
+          "Wasm·Desktop·Android·iOS 타깃마다 카메라·로그인·지도 SDK 지원 범위가 달라 공통 UI에서 직접 호출할 수 없는 제약 존재",
+        solution:
+          "Android에서는 CameraX + ML Kit 인라인 바코드/QR 스캐너, Google Credential Manager, Kakao Map SDK v2를 연결하고, 비지원 타깃에는 대체 UI와 안내 화면을 제공하도록 플랫폼 경계 설계",
+        outcome:
+          "Galaxy S23에서 Google 로그인·Kakao Map 마커·설정 위저드 UI 확인\n실제 QR 디코딩과 BLE 프로비저닝·백엔드 연동은 후속 검증 진행 중"
+      },
+      {
+        title: "Kotlin/Wasm 라이브 웹 데모 및 GitHub Pages 배포 파이프라인",
+        description:
+          "설치 없이 브라우저에서 화면 흐름과 상태 전환을 검토할 수 있는 Wasm 웹 데모 타깃 구축",
+        challenge:
+          "모바일 앱 개발 중 별도 설치 없이 기획·디자인·외부 검토용 화면 흐름을 공유해야 하는 필요 존재",
+        solution:
+          "webApp ComposeViewport 호스트와 브라우저 히스토리 바인딩을 구성하고, GitHub Actions(deploy-web.yml)를 통해 빌드 산출물을 자동 배포",
+        outcome:
+          "plocare.senplo.kr 및 e1jeong.github.io/plocare/demo/ 라이브 웹 데모 정상 배포 확인 (2026-11-22)"
+      }
+    ],
+    learning:
+      "플랫폼 브리지와 fixture 기반 도메인 계층을 먼저 분리해 두면 하드웨어·백엔드 연동 전에도 멀티플랫폼 UI와 핵심 흐름을 실기기·웹 데모로 선행 검증할 수 있음을 확인",
+    publicDisclosure:
+      "GitHub 공개 저장소(https://github.com/E1jeong/plocare)와 라이브 웹 데모(https://plocare.senplo.kr)를 공개할 수 있습니다\n아키텍처 다이어그램과 스크린샷, 미구현 BLE·백엔드·모델 동작은 공개 범위에서 제외합니다"
+  },
+  {
     id: "renew-smartset",
     name: "SmartSet Renewal",
     summary:
@@ -449,7 +567,7 @@ export const projects: Project[] = ([
     ],
     highlights: [
       "Clean Architecture와 multi-module 구조로 app/presentation/domain/data 계층 분리",
-      "Orbit MVI, Hilt, Jetpack Compose 기반으로 화면 상태와 비즈니스 로직 결합도 최소화",
+      "Orbit MVI, Hilt, Jetpack Compose 기반으로 화면 상태와 비즈니스 로직 결합도 최소화 및 화면 결합형 NFC 처리를 Hilt @Singleton·StateFlow 구독 구조로 분리",
       "SqliteToRoomImporter의 설치·AS·AS코드 테이블별 Room 트랜잭션 이관 및 현장 작업 흐름 통합"
     ],
     outcomes: [
@@ -469,6 +587,7 @@ export const projects: Project[] = ([
     actions: [
       "app / presentation / domain / data 4개 모듈 분할 및 계층별 의존성 규칙 수립",
       "Orbit MVI 상태 관리 도입으로 화면 상태(State)와 비즈니스 UseCase 분리",
+      "기존 N_NfcActivity 상속에 결합돼 있던 NFC 처리를 Hilt @Singleton(NfcModule)과 StateFlow(NfcResponse) 구독 구조로 분리",
       "SqliteToRoomImporter의 설치·AS·AS코드 테이블별 트랜잭션 구현 (서버 정보 교체는 별도 처리)",
       "소스 기준 Compose Screen 13개, ViewModel 8개, domain UseCase 인터페이스 26개, Room DAO 6개 구성",
       "CameraX QR 스캔, Google Maps Compose 마커 클러스터링, 사진 압축 업로드 통합"
@@ -496,13 +615,13 @@ export const projects: Project[] = ([
       {
         title: "레거시 앱의 Kotlin·Compose 전환 및 4모듈 아키텍처 설계",
         description:
-          "레거시 모놀리식 단일 모듈을 app, presentation, domain, data 4개 모듈로 분할하고 단방향 상태 흐름 구축",
+          "레거시 모놀리식 단일 모듈을 app, presentation, domain, data 4개 모듈로 분할하고 단방향 상태 흐름과 분리된 NFC 계층 구축",
         challenge:
-          "기존 Java 레거시 코드는 UI와 DB 호출, 비즈니스 로직이 액티비티 하나에 수천 줄로 얽혀 있어 작은 수정에도 사이드 이펙트가 빈번히 발생하는 구조적 문제 존재",
+          "기존 Java 레거시 코드는 UI·DB 호출·비즈니스 로직과 NFC 송수신(N_NfcActivity)이 액티비티 계층에 수천 줄로 얽혀 있어 작은 수정에도 사이드 이펙트가 빈번히 발생하는 구조적 문제 존재",
         solution:
-          "계층별 단방향 의존성 규칙을 강제하고, Orbit MVI와 Hilt 의존성 주입을 적용하여 화면 상태(State)와 비즈니스 UseCase를 명확히 격리",
+          "계층별 단방향 의존성 규칙을 강제하고 Orbit MVI와 Hilt를 적용해 화면 상태와 UseCase를 격리\n화면 상속에 묶여 있던 NFC 송수신은 Hilt @Singleton(NfcManager·NfcRequest·NfcResponse)과 StateFlow 응답 구독 구조로 분리",
         outcome:
-          "Compose Screen 13개, ViewModel 8개, domain UseCase 인터페이스 26개로 책임을 분리하여 기능 추가 및 유지보수 기반 마련"
+          "Compose Screen 13개, ViewModel 8개, domain UseCase 인터페이스 26개와 분리된 NFC 계층으로 기능 추가 및 유지보수 기반 마련 (런타임 성능 수치는 미측정)"
       },
       {
         title: "서버 SQLite 데이터를 Room으로 이관하는 테이블별 트랜잭션",
@@ -648,7 +767,7 @@ export const projects: Project[] = ([
       "6클래스 단일 IR 기준 모델 확보 후 고정 split 기반 12클래스·덴탈 마스크 처리로 확장",
       "Keras MobileNetV2 INT8 양자화 후 2026-07-23 단일 IR Validation split에서 Float32와 동일 ACER 확인",
       "기존 6클래스 고정 IR 모델을 NXP i.MX 8M Plus NPU(NNAPI)에서 invoke P50 10–11ms로 구동하고, 별도의 RGB/IR 듀얼 카메라 추론 파이프라인 구축",
-      "추론을 Vision SDK/AAR로 분리\n2026-10-25 기록상 app 115개·vision 61개 JVM 테스트 통과, 제품 앱 기능 브랜치 기본 동작 확인"
+      "추론을 Vision SDK/AAR로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개에서 확장), 내부 Maven 0.2.0@aar 배포 및 제품 앱 기능 브랜치 연동 확인"
     ],
     outcomes: [
       "12클래스 확장 검증셋 ACER 0.41% (NPU INT8, 2026-10-14)\n과거 6클래스 단일 IR Keras 모델은 Validation ACER 0.05% (2026-07-23)",
@@ -657,7 +776,7 @@ export const projects: Project[] = ([
     evidence: [
       "Career-Hub Evidence: UBio-Vision (In-House Anti-Spoofing Deep Learning Model)",
       "GitHub access-liveness-model (Python 학습 및 양자화 파이프라인 코드)",
-      "Career-Hub android-anti-spoofing-lab Evidence: Vision SDK/AAR 및 2026-10-25 회사 테스트 기록 (app 115개 + vision 61개)",
+      "Career-Hub android-anti-spoofing-lab Evidence: Vision SDK 0.2.0@aar / 0.2.1 후보 및 2026-11-20 테스트 기록 (220개 JVM 테스트)",
       "실기기 NXP i.MX 8M Plus NPU 회귀 테스트 로그 (2026-07-28)"
     ],
     confidence: "git",
@@ -674,7 +793,7 @@ export const projects: Project[] = ([
       "NPU BPCER 폭등 현상의 원인을 역추적하여 평가 스크립트 정규화 버그 규명 및 NNAPI 캐싱 장애 해결"
     ],
     result:
-      "6클래스 단일 IR Keras/MobileNetV2에서 Validation ACER 0.05%(2026-07-23) 기록\n현재 12클래스는 live·덴탈 2종 통과 정책 기준 확장 검증셋(5,375장)에서 ACER 0.41%(NPU INT8, Float32 0.40%) 기록, 인쇄물 재현율은 이전 split 대비 73.68% → 92.32% (2026-10-14)\nVision SDK/AAR는 2026-10-25 회사 기록상 app 115개·vision 61개 테스트를 통과했고, 제품 앱 기능 브랜치에서 실기기 기본 동작 확인 후 세부 검증 진행 중",
+      "6클래스 단일 IR Keras/MobileNetV2에서 Validation ACER 0.05%(2026-07-23) 기록\n현재 12클래스는 live·덴탈 2종 통과 정책 기준 확장 검증셋(5,375장)에서 ACER 0.41%(NPU INT8, Float32 0.40%) 기록, 인쇄물 재현율은 이전 split 대비 73.68% → 92.32% (2026-10-14)\nVision SDK는 내부 Maven(0.2.0@aar, 로컬 0.2.1 후보 검증)으로 배포되어 2026-11-20 기록상 모듈 전체 220개 JVM 테스트를 통과했고, 제품 앱 기능 브랜치에서 실기기 기본 동작 확인 후 세부 검증 진행 중",
     metrics: [
       {
         label: "12클래스 검증 ACER",
@@ -731,7 +850,7 @@ export const projects: Project[] = ([
       {
         step: "05",
         title: "Vision SDK & Regression Tests",
-        desc: "추론·세션 판정을 SDK/AAR로 분리\n2026-10-25 기록상 app 115개·vision 61개 테스트 통과\n제품 앱 기능 브랜치 기본 동작 확인"
+        desc: "추론·세션 판정을 SDK/AAR(내부 Maven 0.2.0@aar)로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과\n제품 앱 기능 브랜치 기본 동작 확인"
       }
     ],
     repositories: [
@@ -776,9 +895,9 @@ export const projects: Project[] = ([
         challenge:
           "검증 앱의 프레임별 진단과 제품의 최종 인증 판정을 구분하고, 호스트마다 다른 전처리 가정을 줄여야 하는 과제 존재",
         solution:
-          "VisionSdk.loadAll과 AntiSpoofingEngine으로 SDK 진입점을 구성하고, 제품 세션은 IR 조명 요청 후 400ms 안정화와 3프레임 평균을 거쳐 live/spoof/error 결과 반환",
+          "VisionEngine.create·inferSession으로 SDK 진입점을 구성하고, 제품 세션은 IR 조명 요청 후 안정화 프레임과 3프레임 평균을 거쳐 LIVE/SPOOF/ERROR 결과 반환",
         outcome:
-          "2026-10-02 제품 앱 기능 브랜치에서 create·infer API 기반 실기기 기본 동작 확인\nLab 회귀와 캘리브레이션 좌우 의미·바이트 순서 일치는 세부 검증 진행 중"
+          "내부 Maven(0.2.0@aar, 로컬 0.2.1 후보 검증) 배포 및 제품 앱 기능 브랜치 실기기 기본 동작 확인(2026-10-02, 10-23)\nLab 회귀·캘리브레이션 정합성과 제품 세부 체크리스트는 진행 중"
       },
       {
         title: "NPU 평가 스크립트 정규화 버그 규명 및 NNAPI 캐싱 실패 원인 분석",
@@ -811,7 +930,7 @@ export const projects: Project[] = ([
         solution:
           "초기에는 AI를 활용해 100회 캡처 스케줄, LIVE 79.9% Rejected vs 80.0% Allowed 판정 경계, 24-bit BMP 헤더·4바이트 row padding·바이트 오더를 검증하는 17개 JVM 테스트 구축\n이후 SDK 전처리·세션 상태와 앱 테스트로 확장",
         outcome:
-          "초기 17개 테스트 이후 SDK·앱으로 범위 확장\n2026-10-25 회사 기록상 app 115개·vision 61개 JVM 테스트 통과"
+          "초기 17개 테스트 이후 SDK·앱으로 범위 확장\n2026-11-20 회사 기록상 0.2.1 후보 기준 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개)"
       },
       {
         title: "평가 앱 온디바이스 1:N 얼굴인증 테스트",
@@ -843,7 +962,7 @@ export const experiences: Experience[] = [
     points: [
       "UBio-Vision: 자체 안티스푸핑 모델과 NPU 추론 구현\n12클래스 확장 검증셋 ACER 0.41%(NPU INT8, 2026-10-14), 과거 6클래스 단일 IR Validation 0.05%(07-23) 기록",
       "UBio-N Face Pro: 일본 고객사향 단말 앱의 AIDL IPC, EAP-TLS 인증서 구성, JSON 파싱 방어, DB 암호화 전담 및 6차 릴리즈 납품 검수 통과",
-      "Vision SDK/AAR로 추론·세션 판정을 분리하고 회귀 테스트 확장 (2026-10-25 회사 기록: app 115개·vision 61개 통과)\n제품 앱 기능 브랜치에 직접 연동해 실기기 기본 동작 확인"
+      "Vision SDK/AAR(내부 Maven 0.2.0@aar)로 추론·세션 판정을 분리하고 회귀 테스트 확장 (2026-11-20 회사 기록: 220개 JVM 테스트 통과)\n제품 앱 기능 브랜치에 연동해 실기기 기본 동작 확인"
     ]
   },
   {
