@@ -31,3 +31,6 @@ next-env.d.ts
 
 # graphify local cache (disposable)
 graphify-out/
+
+# impeccable local critique snapshots
+.impeccable/

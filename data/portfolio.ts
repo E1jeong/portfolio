@@ -26,6 +26,14 @@ export type RepositoryInfo = {
   url?: string;
 };
 
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   id: string;
   name: string;
@@ -47,6 +55,7 @@ export type Project = {
   metrics?: ProjectMetric[];
   pipelineSteps?: PipelineStep[];
   repositories?: RepositoryInfo[];
+  screenshots?: ProjectScreenshot[];
   learning: string;
   publicDisclosure: string;
 };
@@ -61,7 +70,7 @@ export type Experience = {
 
 export const profile = {
   name: "이원정",
-  title: "온디바이스 AI를 제품에 올리는 Android 개발자",
+  title: "AI-Native Android Developer",
   currentCompany: "(주)유니온바이오메트릭스 재직 중",
   email: "won9964@gmail.com",
   metaDescription:
@@ -70,8 +79,6 @@ export const profile = {
     "온디바이스 AI 모델을 직접 개발·양자화해 임베디드 NPU에 배포하고 Android 추론 SDK와 클라이언트 아키텍처를 구축하는 엔지니어링 포트폴리오",
   summary:
     "출입통제 단말기용 안티스푸핑 모델 학습·INT8 양자화·NPU 배포부터\nAndroid 추론 SDK와 앱 아키텍처까지 구현하는 개발자",
-  aboutBody:
-    "온디바이스 딥러닝(Edge ML) 파이프라인 수립과 INT8 양자화, NPU 실기기 추론 최적화 경험을 보유하고 있으며, AIDL IPC·NFC·단말 프로토콜 등의 하드웨어·시스템 연동 및 Kotlin/Compose·KMP 기반 클라이언트 아키텍처 전환 경험을 바탕으로 모델과 제품 앱을 안정적으로 연결합니다",
   workflowTitle: "How I Work",
   aiWorkflow: [
     {
@@ -162,6 +169,7 @@ export const skillGroups = [
 
 const projectOrder = [
   "anti-spoofing-ai",
+  "vision-sdk",
   "ubio-n-face-pro",
   "fisherlotto",
   "plocare",
@@ -186,14 +194,14 @@ export const projects: Project[] = ([
     contribution: "2인 개발 중 카메라/얼굴 알고리즘 외 전 기능 전담 (~50%)",
     stack: [
       "Java",
-      "C/C++ JNI",
       "AIDL",
-      "Room",
       "SQLCipher",
+      "EAP-TLS",
       "NFC",
+      "C/C++ JNI",
+      "Room",
       "QR",
-      "MediaPipe Tasks Vision",
-      "EAP-TLS"
+      "MediaPipe Tasks Vision"
     ],
     highlights: [
       "AIDL IPC 기반 프로세스 간 통신 설계 및 QR/NFC/EAP-TLS 멀티 인증 시나리오 확장",
@@ -320,17 +328,17 @@ export const projects: Project[] = ([
     stack: [
       "Kotlin",
       "Jetpack Compose",
+      "Orbit MVI",
+      "Next.js",
+      "GitHub Actions",
       "Clean Architecture",
       "Multi-module",
-      "Orbit MVI",
       "Hilt",
       "CameraX",
       "ML Kit",
       "Google Play Billing",
-      "Next.js",
       "MySQL",
-      "FCM",
-      "GitHub Actions"
+      "FCM"
     ],
     highlights: [
       "순수 Kotlin domain 모듈 기반 Multi-module Clean Architecture 및 Orbit MVI 적용",
@@ -428,6 +436,50 @@ export const projects: Project[] = ([
     ],
     learning:
       "모바일 서비스 개발에서는 클라이언트 기능 구현만큼이나 민감 키를 분리하고 서버와의 경계를 견고히 설계하는 것이 보안과 안정성의 핵심임을 체득",
+    screenshots: [
+      {
+        src: "/projects/fisherlotto/00-login.webp",
+        alt: "어부로또 로그인 화면: 앱 로고와 낚시 일러스트, 이메일 입력칸은 가림 처리",
+        caption: "로그인 · 앱 첫 화면",
+        width: 540,
+        height: 1048
+      },
+      {
+        src: "/projects/fisherlotto/01-home.webp",
+        alt: "어부로또 홈 화면: 1251회차 당첨번호 카드와 복권 뉴스 목록",
+        caption: "홈 · 회차별 당첨번호와 복권 뉴스",
+        width: 540,
+        height: 1048
+      },
+      {
+        src: "/projects/fisherlotto/02-qr.webp",
+        alt: "어부로또 QR 당첨 확인 결과: 1251회차 당첨번호와 용지의 5게임 대조 결과",
+        caption: "당첨 확인 · 용지 QR 스캔 후 게임별 대조",
+        width: 540,
+        height: 1048
+      },
+      {
+        src: "/projects/fisherlotto/03-expect.webp",
+        alt: "어부로또 예상 번호 화면: 이번 주 발급된 예상 번호 목록",
+        caption: "예상 번호 · 주간 번호 발급",
+        width: 540,
+        height: 1048
+      },
+      {
+        src: "/projects/fisherlotto/04-stats.webp",
+        alt: "어부로또 통계 화면: 최근 5회차 발급 번호 통계와 동행복권 회차별 통계",
+        caption: "통계 · 발급 번호와 회차별 당첨 통계",
+        width: 540,
+        height: 1048
+      },
+      {
+        src: "/projects/fisherlotto/05-mypage.webp",
+        alt: "어부로또 내 정보 화면: 월간 구독 결제 카드와 구독 알림 설정, 이메일·연락처는 가림 처리",
+        caption: "내 정보 · 월간 구독 결제와 알림 설정",
+        width: 540,
+        height: 1048
+      }
+    ],
     publicDisclosure: "GitHub 공개 저장소를 통해 전체 소스 코드와 API 설계 확인 가능"
   },
   {
@@ -743,57 +795,43 @@ export const projects: Project[] = ([
   },
   {
     id: "anti-spoofing-ai",
-    name: "UBio-Vision (안티스푸핑 AI)",
+    name: "UBio-Vision Model",
     summary:
-      "출입통제 단말기의 위조 얼굴을 판별하는 자체 딥러닝 모델(UBio-Vision)을 상용 SDK 없이 개발하고, NXP i.MX 8M Plus NPU 실기기 검증 앱까지 구축한 On-Device AI 프로젝트",
+      "출입통제 단말기의 위조 얼굴을 판별하는 자체 딥러닝 모델(UBio-Vision)을 상용 SDK 없이 개발하고, 데이터셋 설계부터 학습·평가·INT8 양자화·NPU 배포용 export까지 수행한 On-Device AI 프로젝트",
     period: "2026.06 - 현재",
     type: "On-Device AI",
-    role: "딥러닝 모델 설계·학습·INT8 양자화 & Android 실시간 추론 앱 1인 단독 개발",
+    role: "딥러닝 모델 설계·학습·INT8 양자화 1인 단독 개발",
     contribution: "100% 단독 수행 (개념 공유 외 전 파이프라인 단독 설계 및 구현)",
     stack: [
-      "Python",
       "PyTorch",
       "Keras/TensorFlow",
       "TFLite",
       "INT8 PTQ",
-      "Android SDK",
-      "Java",
-      "NNAPI",
-      "NXP i.MX 8M Plus NPU",
-      "CameraX",
-      "JUnit4"
+      "Python"
     ],
     highlights: [
       "6클래스 단일 IR 기준 모델 확보 후 고정 split 기반 12클래스·덴탈 마스크 처리로 확장",
-      "Keras MobileNetV2 INT8 양자화 후 2026-07-23 단일 IR Validation split에서 Float32와 동일 ACER 확인",
-      "기존 6클래스 고정 IR 모델을 NXP i.MX 8M Plus NPU(NNAPI)에서 invoke P50 10–11ms로 구동하고, 별도의 RGB/IR 듀얼 카메라 추론 파이프라인 구축",
-      "추론을 Vision SDK/AAR로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개에서 확장), 내부 Maven 0.2.0@aar 배포 및 제품 앱 기능 브랜치 연동 확인"
+      "Keras MobileNetV2 INT8 양자화 후 2026-07-23 단일 IR Validation split에서 Float32와 동일 ACER 확인"
     ],
     outcomes: [
-      "12클래스 확장 검증셋 ACER 0.41% (NPU INT8, 2026-10-14)\n과거 6클래스 단일 IR Keras 모델은 Validation ACER 0.05% (2026-07-23)",
-      "과거 6클래스 고정 IR NPU invoke P50 10–11ms와 2026-07-31 앱 End-to-End P50 47–49ms 검증 (최신 SDK 성능과 별개)"
+      "12클래스 확장 검증셋 ACER 0.41% (NPU INT8, 2026-10-14)\n과거 6클래스 단일 IR Keras 모델은 Validation ACER 0.05% (2026-07-23)"
     ],
     evidence: [
       "Career-Hub Evidence: UBio-Vision (In-House Anti-Spoofing Deep Learning Model)",
-      "GitHub access-liveness-model (Python 학습 및 양자화 파이프라인 코드)",
-      "Career-Hub android-anti-spoofing-lab Evidence: Vision SDK 0.2.0@aar / 0.2.1 후보 및 2026-11-20 테스트 기록 (220개 JVM 테스트)",
-      "실기기 NXP i.MX 8M Plus NPU 회귀 테스트 로그 (2026-07-28)"
+      "GitHub access-liveness-model (Python 학습 및 양자화 파이프라인 코드)"
     ],
     confidence: "git",
     background:
       "얼굴인식 출입통제기에서 인쇄물, 스마트폰 화면 재생, 3D 실리콘 마스크 등 다양한 위조 얼굴 공격 방어 목적\n외부 상용 SDK 의존 없이 자체 딥러닝 모델을 구축해야 했으며, 최종 배포처가 연산 자원이 극도로 제한된 임베디드 NPU(NXP i.MX 8M Plus) 환경이라는 하드웨어 제약 존재",
     problem:
-      "정확도 손실을 최소화하며 모델을 INT8로 양자화해 임베디드 NPU에 배포하고, 모델 invoke와 앱 End-to-End 지연을 구분해 측정 신뢰성을 확보해야 하는 과제 존재",
+      "정확도 손실을 최소화하며 모델을 INT8로 양자화해 임베디드 NPU에 배포할 수 있는 형태로 만들어야 하는 과제 존재",
     actions: [
       "과거 6클래스 데이터셋(Train 12,000)과 Subject Group K-Fold 실험 후, 현재 12클래스 단일 IR 고정 split 및 인물·페어 누수 검사로 전환",
       "MobileNetV2 기반 양자화 친화적 구조 개조 및 Keras TFLite INT8 PTQ 파이프라인 수립",
-      "Android 타깃 보드에서 RGB/IR 150ms 타임스탬프 허용 오차 기반 프레임 페어링 및 3-Executor 스레드 격리",
-      "초기 17개 JVM 테스트로 확률 경계값·BMP 바이트 정합성을 검증하고, Vision SDK의 전처리·세션 판정과 앱 회귀 테스트로 범위 확장",
-      "모델 로딩·전처리·NNAPI 추론·IR 400ms 안정화·3프레임 평균 판정을 재사용 가능한 Vision SDK/AAR로 분리",
-      "NPU BPCER 폭등 현상의 원인을 역추적하여 평가 스크립트 정규화 버그 규명 및 NNAPI 캐싱 장애 해결"
+      "NPU BPCER 폭등 현상의 원인을 역추적하여 평가 스크립트 정규화 버그 규명"
     ],
     result:
-      "6클래스 단일 IR Keras/MobileNetV2에서 Validation ACER 0.05%(2026-07-23) 기록\n현재 12클래스는 live·덴탈 2종 통과 정책 기준 확장 검증셋(5,375장)에서 ACER 0.41%(NPU INT8, Float32 0.40%) 기록, 인쇄물 재현율은 이전 split 대비 73.68% → 92.32% (2026-10-14)\nVision SDK는 내부 Maven(0.2.0@aar, 로컬 0.2.1 후보 검증)으로 배포되어 2026-11-20 기록상 모듈 전체 220개 JVM 테스트를 통과했고, 제품 앱 기능 브랜치에서 실기기 기본 동작 확인 후 세부 검증 진행 중",
+      "6클래스 단일 IR Keras/MobileNetV2에서 Validation ACER 0.05%(2026-07-23) 기록\n현재 12클래스는 live·덴탈 2종 통과 정책 기준 확장 검증셋(5,375장)에서 ACER 0.41%(NPU INT8, Float32 0.40%) 기록, 인쇄물 재현율은 이전 split 대비 73.68% → 92.32% (2026-10-14)",
     metrics: [
       {
         label: "12클래스 검증 ACER",
@@ -806,9 +844,127 @@ export const projects: Project[] = ([
         description: "2026-07-23, 6클래스 단일 IR Validation (현재 12클래스와 구분)"
       },
       {
+        label: "인쇄물 재현율",
+        value: "92.32%",
+        description: "2026-10-14, 이전 split 73.68% 대비"
+      }
+    ],
+    pipelineSteps: [
+      {
+        step: "01",
+        title: "Dataset & Leakage Prevention",
+        desc: "과거 6클래스 Group K-Fold 실험에서 현재 12클래스 단일 IR 고정 split·인물/페어 누수 검사로 전환"
+      },
+      {
+        step: "02",
+        title: "Model Architecture & Tuning",
+        desc: "MobileNetV2 단일 IR 모델과 학습용 보조 head 구성, Conv1 sum 가중치 전이로 활성화 스케일 보존"
+      },
+      {
+        step: "03",
+        title: "INT8 PTQ & NPU Export",
+        desc: "학습용 보조 head 제거 후 TFLite INT8 배포\n과거 07-23 단일 IR 검증 split의 ACER 동등성을 별도 기록"
+      }
+    ],
+    repositories: [
+      {
+        name: "access-liveness-model",
+        role: "딥러닝 모델 학습, 데이터셋 설계, INT8 양자화 및 NPU 배포 파이프라인 (Python)",
+        disclosure: "전체 공개 (코드 전체 및 수치 지표 공개)"
+      }
+    ],
+    features: [
+      {
+        title: "자체 안티스푸핑 모델의 INT8 양자화 및 NPU 배포",
+        description:
+          "임베디드 NPU 하드웨어 구동을 위해 32비트 부동소수점 모델을 8비트 정수형으로 양자화(Post-Training Quantization)",
+        challenge:
+          "초기 PyTorch ai_edge_quantizer 경로의 Float32 덮어쓰기 오류를 바로잡자 실제 INT8 ACER 50% 확인",
+        solution:
+          "초기 PyTorch/MobileNetV3에서 Hardswish를 ReLU로 교체하고 SE 블록을 비활성화하는 구조 개조 실험 수행\nKeras/MobileNetV2 기반 TFLite INT8 및 NPU-friendly export 경로로 전환",
+        outcome:
+          "2026-07-23 6클래스 단일 IR Validation split에서 Float32·INT8·NPU-friendly 모두 ACER 0.05% 기록\n다중 클래스 정확도나 모든 모델의 양자화 성능 동등성을 뜻하지 않음\n별도로 진행한 2026-08-14 Sony MCT 실험은 Validation ACER 12.32%로 배포 목표 미달"
+      },
+      {
+        title: "NPU 평가 스크립트 정규화 버그 규명",
+        description:
+          "NPU-friendly 모델 평가에서 나타난 비정상 지표의 근본 원인(Root Cause) 추적 및 해결",
+        challenge:
+          "NPU-friendly 모델 평가 시 정상 얼굴을 공격으로 오인하는 BPCER이 30~60%로 폭등",
+        solution:
+          "지표 폭등 원인이 모델 결함이 아닌 평가 스크립트 입력 정규화 범위 불일치임을 역추적해 수식 보정",
+        outcome:
+          "입력 정규화를 보정해 유효한 평가를 복원\n일부 과거 fold의 Float32 근접 결과를 전체 모델의 동등 성능으로 일반화하지 않음"
+      },
+      {
+        title: "인물·페어 누수 검사와 IR 1채널 가중치 전이 최적화",
+        description:
+          "데이터셋 구축 시 인물 데이터 누수를 방지하고 단일 IR 센서 입력에 최적화된 합성곱 가중치 변환 설계",
+        challenge:
+          "동일 인물의 프레임이 Train과 Val/Test에 섞여 들어갈 경우 지표가 과도하게 낙관적으로 왜곡(Data Leakage)되고, 1채널 IR 이미지 주입 시 기존 3채널 사전학습 모델의 Conv1 활성화 스케일이 왜곡되는 문제 발생",
+        solution:
+          "과거 Subject Group K-Fold 실험 후 현재는 고정 split의 인물·페어 누수를 검사\nIR Conv1 가중치 전이를 'mean'에서 'sum'으로 변경하여 초기 활성화 스케일 왜곡 방지",
+        outcome:
+          "인물 누수를 차단한 기존 6클래스 검증에서 단일 IR Validation ACER 0.05% 달성 (현재 12클래스 파이프라인과 구분 관리)"
+      }
+    ],
+    learning:
+      "데이터 누수를 차단하자 가려져 있던 결함을 확인할 수 있었음\n좋은 수치보다 평가 조건을 재현 가능하게 만드는 것이 우선임을 확인",
+    publicDisclosure:
+      "공식 프로젝트명 UBio-Vision의 Python 학습 파이프라인(access-liveness-model)은 완전 공개"
+  },
+  {
+    id: "vision-sdk",
+    name: "UBio-Vision SDK",
+    summary:
+      "UBio-Vision 모델을 NXP i.MX 8M Plus NPU 실기기에서 검증하는 RGB/IR 듀얼 카메라 평가 앱을 구축하고, 추론·세션 판정을 재사용 가능한 Android SDK/AAR로 분리해 제품 앱에 연동한 On-Device AI 프로젝트",
+    period: "2026.06 - 현재",
+    type: "On-Device AI",
+    role: "Android 실시간 추론 평가 앱·Vision SDK 설계 및 NPU 실기기 검증 1인 단독 개발",
+    contribution: "100% 단독 수행 (개념 공유 외 전 파이프라인 단독 설계 및 구현)",
+    stack: [
+      "NXP i.MX 8M Plus NPU",
+      "NNAPI",
+      "TFLite",
+      "Java",
+      "CameraX",
+      "Android SDK",
+      "JUnit4"
+    ],
+    highlights: [
+      "기존 6클래스 고정 IR 모델을 NXP i.MX 8M Plus NPU(NNAPI)에서 invoke P50 10–11ms로 구동하고, 별도의 RGB/IR 듀얼 카메라 추론 파이프라인 구축",
+      "추론을 Vision SDK/AAR로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개에서 확장), 내부 Maven 0.2.0@aar 배포 및 제품 앱 기능 브랜치 연동 확인"
+    ],
+    outcomes: [
+      "과거 6클래스 고정 IR NPU invoke P50 10–11ms와 2026-07-31 앱 End-to-End P50 47–49ms 검증 (최신 SDK 성능과 별개)"
+    ],
+    evidence: [
+      "Career-Hub android-anti-spoofing-lab Evidence: Vision SDK 0.2.0@aar / 0.2.1 후보 및 2026-11-20 테스트 기록 (220개 JVM 테스트)",
+      "실기기 NXP i.MX 8M Plus NPU 회귀 테스트 로그 (2026-07-28)"
+    ],
+    confidence: "git",
+    background:
+      "자체 학습한 UBio-Vision 모델을 출입통제 단말(NXP i.MX 8M Plus)의 NPU에서 실시간 RGB/IR 카메라 입력으로 검증하고, 제품 앱이 재사용할 수 있는 형태로 제공해야 했음",
+    problem:
+      "모델 invoke와 앱 End-to-End 지연을 구분해 측정 신뢰성을 확보하고, 검증 앱의 프레임별 진단과 제품의 최종 인증 판정을 구분해야 하는 과제 존재",
+    actions: [
+      "Android 타깃 보드에서 RGB/IR 150ms 타임스탬프 허용 오차 기반 프레임 페어링 및 3-Executor 스레드 격리",
+      "초기 17개 JVM 테스트로 확률 경계값·BMP 바이트 정합성을 검증하고, Vision SDK의 전처리·세션 판정과 앱 회귀 테스트로 범위 확장",
+      "모델 로딩·전처리·NNAPI 추론·IR 400ms 안정화·3프레임 평균 판정을 재사용 가능한 Vision SDK/AAR로 분리",
+      "NNAPI 캐싱 장애 원인을 분석해 캐시를 비활성화하고 CPU 조용한 폴백 차단"
+    ],
+    result:
+      "과거 6클래스 고정 IR 모델 NPU invoke P50 10–11ms, 2026-07-31 앱 End-to-End P50 47–49ms 기록 (최신 SDK 성능과 별개)\nVision SDK는 내부 Maven(0.2.0@aar, 로컬 0.2.1 후보 검증)으로 배포되어 2026-11-20 기록상 모듈 전체 220개 JVM 테스트를 통과했고, 제품 앱 기능 브랜치에서 실기기 기본 동작 확인 후 세부 검증 진행 중",
+    metrics: [
+      {
         label: "6클래스 NPU 모델 invoke",
         value: "P50 10–11ms",
         description: "과거 6클래스 고정 IR 모델, NXP NPU(NNAPI)\n최신 SDK 측정 아님"
+      },
+      {
+        label: "모듈 전체 JVM 테스트",
+        value: "220개",
+        description: "2026-11-20 회사 기록, 0.2.1 후보 기준"
       },
       {
         label: "얼굴인증 NPU 위임",
@@ -829,36 +985,21 @@ export const projects: Project[] = ([
     pipelineSteps: [
       {
         step: "01",
-        title: "Dataset & Leakage Prevention",
-        desc: "과거 6클래스 Group K-Fold 실험에서 현재 12클래스 단일 IR 고정 split·인물/페어 누수 검사로 전환"
-      },
-      {
-        step: "02",
-        title: "Model Architecture & Tuning",
-        desc: "MobileNetV2 단일 IR 모델과 학습용 보조 head 구성, Conv1 sum 가중치 전이로 활성화 스케일 보존"
-      },
-      {
-        step: "03",
-        title: "INT8 PTQ & NPU Export",
-        desc: "학습용 보조 head 제거 후 TFLite INT8 배포\n과거 07-23 단일 IR 검증 split의 ACER 동등성을 별도 기록"
-      },
-      {
-        step: "04",
         title: "Real-time Dual Stream Pipeline",
         desc: "Android 타깃 단말에서 RGB/IR 150ms 프레임 페어링 및 3-Executor 스레드 분리(카메라/검출/추론)"
       },
       {
-        step: "05",
+        step: "02",
+        title: "NPU Verification",
+        desc: "NNAPI 캐싱 비활성화와 CPU 조용한 폴백 차단으로 NPU 실행 경로를 그대로 검증"
+      },
+      {
+        step: "03",
         title: "Vision SDK & Regression Tests",
         desc: "추론·세션 판정을 SDK/AAR(내부 Maven 0.2.0@aar)로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과\n제품 앱 기능 브랜치 기본 동작 확인"
       }
     ],
     repositories: [
-      {
-        name: "access-liveness-model",
-        role: "딥러닝 모델 학습, 데이터셋 설계, INT8 양자화 및 NPU 배포 파이프라인 (Python)",
-        disclosure: "전체 공개 (코드 전체 및 수치 지표 공개)"
-      },
       {
         name: "android-anti-spoofing-lab",
         role: "Android 듀얼 카메라 평가 앱, Vision SDK/AAR 및 추론·세션·앱 회귀 테스트 (Java)",
@@ -866,17 +1007,6 @@ export const projects: Project[] = ([
       }
     ],
     features: [
-      {
-        title: "자체 안티스푸핑 모델의 INT8 양자화 및 NPU 배포",
-        description:
-          "임베디드 NPU 하드웨어 구동을 위해 32비트 부동소수점 모델을 8비트 정수형으로 양자화(Post-Training Quantization)",
-        challenge:
-          "초기 PyTorch ai_edge_quantizer 경로의 Float32 덮어쓰기 오류를 바로잡자 실제 INT8 ACER 50% 확인",
-        solution:
-          "초기 PyTorch/MobileNetV3에서 Hardswish를 ReLU로 교체하고 SE 블록을 비활성화하는 구조 개조 실험 수행\nKeras/MobileNetV2 기반 TFLite INT8 및 NPU-friendly export 경로로 전환",
-        outcome:
-          "2026-07-23 6클래스 단일 IR Validation split에서 Float32·INT8·NPU-friendly 모두 ACER 0.05% 기록\n다중 클래스 정확도나 모든 모델의 양자화 성능 동등성을 뜻하지 않음\n별도로 진행한 2026-08-14 Sony MCT 실험은 Validation ACER 12.32%로 배포 목표 미달"
-      },
       {
         title: "Android 실시간 RGB/IR 듀얼 카메라 추론 파이프라인 및 스레드 격리",
         description:
@@ -900,26 +1030,15 @@ export const projects: Project[] = ([
           "내부 Maven(0.2.0@aar, 로컬 0.2.1 후보 검증) 배포 및 제품 앱 기능 브랜치 실기기 기본 동작 확인(2026-10-02, 10-23)\nLab 회귀·캘리브레이션 정합성과 제품 세부 체크리스트는 진행 중"
       },
       {
-        title: "NPU 평가 스크립트 정규화 버그 규명 및 NNAPI 캐싱 실패 원인 분석",
+        title: "NNAPI 캐싱 실패 원인 분석과 CPU 폴백 차단",
         description:
-          "하드웨어 가속기(NPU) 배포 과정에서 발생하는 비정상 지표와 런타임 드라이버 장애의 근본 원인(Root Cause) 추적 및 해결",
+          "하드웨어 가속기(NPU) 런타임 드라이버 장애의 근본 원인(Root Cause) 추적 및 해결",
         challenge:
-          "NPU-friendly 모델 평가 시 정상 얼굴을 공격으로 오인하는 BPCER이 30~60%로 폭등하고, 타깃 보드 NPU 드라이버에서 NNAPI 컴파일 캐싱 활성화 시 런타임 실패(ANEURALNETWORKS_OP_FAILED) 발생",
+          "타깃 보드 NPU 드라이버에서 NNAPI 컴파일 캐싱 활성화 시 런타임 실패(ANEURALNETWORKS_OP_FAILED) 발생",
         solution:
-          "지표 폭등 원인이 모델 결함이 아닌 평가 스크립트 입력 정규화 범위 불일치임을 역추적해 수식을 보정하고, VSI NPU 드라이버의 캐싱 오류 확인 후 캐시 비활성화 및 CPU 조용한 폴백(Silent fallback) 차단",
+          "VSI NPU 드라이버의 캐싱 오류 확인 후 캐시 비활성화 및 CPU 조용한 폴백(Silent fallback) 차단",
         outcome:
-          "입력 정규화를 보정해 유효한 평가를 복원하고 NPU 준비 실패를 숨기지 않는 검증 경로 확보\n일부 과거 fold의 Float32 근접 결과를 전체 모델의 동등 성능으로 일반화하지 않음"
-      },
-      {
-        title: "인물·페어 누수 검사와 IR 1채널 가중치 전이 최적화",
-        description:
-          "데이터셋 구축 시 인물 데이터 누수를 방지하고 단일 IR 센서 입력에 최적화된 합성곱 가중치 변환 설계",
-        challenge:
-          "동일 인물의 프레임이 Train과 Val/Test에 섞여 들어갈 경우 지표가 과도하게 낙관적으로 왜곡(Data Leakage)되고, 1채널 IR 이미지 주입 시 기존 3채널 사전학습 모델의 Conv1 활성화 스케일이 왜곡되는 문제 발생",
-        solution:
-          "과거 Subject Group K-Fold 실험 후 현재는 고정 split의 인물·페어 누수를 검사\nIR Conv1 가중치 전이를 'mean'에서 'sum'으로 변경하여 초기 활성화 스케일 왜곡 방지",
-        outcome:
-          "인물 누수를 차단한 기존 6클래스 검증에서 단일 IR Validation ACER 0.05% 달성 (현재 12클래스 파이프라인과 구분 관리)"
+          "NPU 준비 실패를 숨기지 않는 검증 경로 확보"
       },
       {
         title: "AI 활용 경계값 회귀 테스트와 Vision SDK 분리",
@@ -945,9 +1064,9 @@ export const projects: Project[] = ([
       }
     ],
     learning:
-      "데이터 누수와 NPU의 조용한 CPU 폴백을 차단하자 가려져 있던 결함을 확인할 수 있었음\n좋은 수치보다 평가 조건과 실행 경로를 재현 가능하게 만드는 것이 우선임을 확인",
+      "NPU의 조용한 CPU 폴백을 차단하자 가려져 있던 결함을 확인할 수 있었음\n모델 invoke와 앱 End-to-End 지연을 구분해 측정해야 실행 경로를 재현 가능하게 검증할 수 있음을 확인",
     publicDisclosure:
-      "공식 프로젝트명 UBio-Vision의 Python 학습 파이프라인(access-liveness-model)은 완전 공개\nAndroid 검증 앱(android-anti-spoofing-lab)은 상용 SDK 및 단말 의존 코드 마스킹 후 본인 구현부(추론·세션·스레드·회귀 테스트) 중심으로 발췌 공개"
+      "Android 검증 앱(android-anti-spoofing-lab)은 상용 SDK 및 단말 의존 코드 마스킹 후 본인 구현부(추론·세션·스레드·회귀 테스트) 중심으로 발췌 공개"
   }
 ] satisfies Project[]).sort(
   (left, right) => projectRank(left.id) - projectRank(right.id)

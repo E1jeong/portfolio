@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "../../../data/portfolio";
+import ScreenshotCarousel from "./ScreenshotCarousel";
 
 type ProjectDetailPageProps = {
   params: Promise<{
@@ -90,6 +91,13 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             ) : null}
           </div>
         </div>
+
+        {project.screenshots && project.screenshots.length > 0 ? (
+          <section className="detail-section" aria-labelledby="screens-heading">
+            <h2 id="screens-heading" className="detail-section-title">앱 화면</h2>
+            <ScreenshotCarousel screenshots={project.screenshots} labelledBy="screens-heading" />
+          </section>
+        ) : null}
 
         {/* 1. Quantitative Performance Metrics Grid */}
         {project.metrics && project.metrics.length > 0 ? (

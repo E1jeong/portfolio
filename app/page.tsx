@@ -213,9 +213,6 @@ export default function Home() {
           <p className="lead-description">
             {profile.summary}
           </p>
-          <p className="lead-subdescription">
-            {profile.aboutBody}
-          </p>
           <ul className="strength-list about-strength-list" aria-label="핵심 강점">
             {coreStrengths.map((strength) => (
               <li key={strength}>{strength}</li>
@@ -272,27 +269,12 @@ export default function Home() {
                 ) : null}
 
                 <div className="project-tech-tags">
-                  {project.stack.map((tech) => (
+                  {project.stack.slice(0, 5).map((tech) => (
                     <span key={tech} className="tech-tag">
                       {tech}
                     </span>
                   ))}
                 </div>
-
-                <div className="project-meta-grid">
-                  <div className="meta-col">
-                    <span className="meta-label">역할</span>
-                    <span className="meta-value">{project.role}</span>
-                  </div>
-                  {project.contribution ? (
-                    <div className="meta-col">
-                      <span className="meta-label">기여</span>
-                      <span className="meta-value">{project.contribution}</span>
-                    </div>
-                  ) : null}
-                </div>
-
-                <p className="project-result-preview">{project.outcomes[0]}</p>
 
                 <footer className="project-card-footer">
                   <span className="project-detail-link">
