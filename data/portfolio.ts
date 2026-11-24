@@ -42,6 +42,7 @@ export type Project = {
   type: string;
   role: string;
   contribution?: string;
+  contributionBadge?: string;
   stack: string[];
   highlights: string[];
   outcomes: string[];
@@ -192,6 +193,7 @@ export const projects: Project[] = ([
     type: "Android Device",
     role: "Android 단말 앱 인증 확장, AIDL IPC 연동, DB 보안, 안정성 개선 전담",
     contribution: "2인 개발 중 카메라/얼굴 알고리즘 외 전 기능 전담 (~50%)",
+    contributionBadge: "~50% · 2인 개발",
     stack: [
       "Java",
       "AIDL",
@@ -325,6 +327,7 @@ export const projects: Project[] = ([
     type: "Android Mobile",
     role: "Full-Stack 개인 프로젝트 (Android 클라이언트 + Next.js 백엔드 + 배포 파이프라인 전담)",
     contribution: "100% 단독 기획·설계·개발",
+    contributionBadge: "사이드 프로젝트",
     stack: [
       "Kotlin",
       "Jetpack Compose",
@@ -489,8 +492,9 @@ export const projects: Project[] = ([
       "물 사용량 추정 기반 정수기 필터 케어 서비스를 Kotlin/Compose Multiplatform으로 구현한 소비자·파트너 4탭 IoT 케어 앱",
     period: "2026.08 - 현재",
     type: "Android Mobile",
-    role: "KMP 앱 설계·구현 및 추론 모델 담당 (앱 UI·도메인 구현, 모델 미구현 / 백엔드·펌웨어 별도)",
-    contribution: "앱·추론 모델 범위 100% (현재 앱 UI·도메인 구현, 실센서·백엔드·모델 연동 전)",
+    role: "KMP 앱 설계·구현 및 추론 모델 담당 (현재 앱 UI·도메인 구현 단계)",
+    contribution: "앱·추론 모델 범위 100% (현재 앱 UI·도메인 구현 단계)",
+    contributionBadge: "사이드 프로젝트",
     stack: [
       "Kotlin Multiplatform",
       "Compose Multiplatform",
@@ -505,7 +509,7 @@ export const projects: Project[] = ([
     highlights: [
       "Consumer 4탭(대시보드·필터·리포트·마이페이지)과 Partner 4탭(업무·방문 관리·재고 관리·마이페이지) 공유 KMP UI 구현",
       "CameraX + ML Kit 바코드/QR 스캔 기반 4단계 인라인 설정 위저드 및 Kakao Map·Credential Manager 플랫폼 브리지 구축",
-      "Galaxy S23 실기기 로그인·지도·화면 전환 확인 및 Kotlin/Wasm 라이브 웹 데모(plocare.senplo.kr) 배포"
+      "Galaxy S23 실기기 로그인·지도·화면 전환 확인 및 Kotlin/Wasm 라이브 웹 데모(e1jeong.github.io/plocare/demo/) 배포"
     ],
     outcomes: [
       "Android·iOS·Desktop·Wasm 웹을 하나의 공유 UI/도메인 코드베이스로 구축\n실시간 BLE·백엔드·모델은 연동 전 단계",
@@ -513,7 +517,7 @@ export const projects: Project[] = ([
     ],
     evidence: [
       "PloCare GitHub: https://github.com/E1jeong/plocare",
-      "PloCare Web Demo: https://e1jeong.github.io/plocare/demo/ (plocare.senplo.kr)",
+      "PloCare Web Demo: https://e1jeong.github.io/plocare/demo/",
       ":shared:jvmTest 및 :desktopApp:compileKotlin 통과, Galaxy S23 실기기 확인 기록"
     ],
     confidence: "git",
@@ -529,7 +533,7 @@ export const projects: Project[] = ([
       "Kotlin/Wasm 브라우저 타깃(webApp) 및 GitHub Actions 웹 데모 배포 파이프라인 구성"
     ],
     result:
-      ":shared:jvmTest와 :desktopApp:compileKotlin 통과 및 Galaxy S23 실기기에서 로그인·지도 마커·Consumer/Partner 화면 전환·설정 위저드 확인\nKotlin/Wasm 라이브 웹 데모(plocare.senplo.kr) 배포 완료\n실시간 BLE/센서 텔레메트리·백엔드 영속성·추론 모델 배포는 연동 전 진행 중",
+      ":shared:jvmTest와 :desktopApp:compileKotlin 통과 및 Galaxy S23 실기기에서 로그인·지도 마커·Consumer/Partner 화면 전환·설정 위저드 확인\nKotlin/Wasm 라이브 웹 데모(e1jeong.github.io/plocare/demo/) 배포 완료\n실시간 BLE/센서 텔레메트리·백엔드 영속성·추론 모델 배포는 연동 전 진행 중",
     metrics: [
       {
         label: "공유 KMP 셸",
@@ -551,7 +555,7 @@ export const projects: Project[] = ([
       {
         name: "plocare",
         role: "Kotlin/Compose Multiplatform 공유 앱·도메인·플랫폼 브리지 및 Wasm 웹 데모",
-        disclosure: "GitHub 코드 및 웹 데모(plocare.senplo.kr) 공개 가능 (아키텍처 다이어그램·스크린샷 제외)",
+        disclosure: "GitHub 코드 및 웹 데모(e1jeong.github.io/plocare/demo/) 공개 가능 (아키텍처 다이어그램·스크린샷 제외)",
         url: "https://github.com/E1jeong/plocare"
       }
     ],
@@ -587,13 +591,13 @@ export const projects: Project[] = ([
         solution:
           "webApp ComposeViewport 호스트와 브라우저 히스토리 바인딩을 구성하고, GitHub Actions(deploy-web.yml)를 통해 빌드 산출물을 자동 배포",
         outcome:
-          "plocare.senplo.kr 및 e1jeong.github.io/plocare/demo/ 라이브 웹 데모 정상 배포 확인 (2026-11-22)"
+          "e1jeong.github.io/plocare/demo/ 라이브 웹 데모 정상 배포 확인 (2026-11-22)"
       }
     ],
     learning:
       "플랫폼 브리지와 fixture 기반 도메인 계층을 먼저 분리해 두면 하드웨어·백엔드 연동 전에도 멀티플랫폼 UI와 핵심 흐름을 실기기·웹 데모로 선행 검증할 수 있음을 확인",
     publicDisclosure:
-      "GitHub 공개 저장소(https://github.com/E1jeong/plocare)와 라이브 웹 데모(https://plocare.senplo.kr)를 공개할 수 있습니다\n아키텍처 다이어그램과 스크린샷, 미구현 BLE·백엔드·모델 동작은 공개 범위에서 제외합니다"
+      "GitHub 공개 저장소(https://github.com/E1jeong/plocare)와 라이브 웹 데모(https://e1jeong.github.io/plocare/demo/)를 공개할 수 있습니다\n아키텍처 다이어그램과 스크린샷, 미구현 BLE·백엔드·모델 동작은 공개 범위에서 제외합니다"
   },
   {
     id: "renew-smartset",
@@ -604,6 +608,7 @@ export const projects: Project[] = ([
     type: "Android Mobile",
     role: "Java 레거시 앱의 Kotlin/Compose 아키텍처 리뉴얼 및 1인 단독 개발",
     contribution: "100% 단독 수행 (아키텍처 설계부터 기능 마이그레이션까지)",
+    contributionBadge: "100% 단독",
     stack: [
       "Kotlin",
       "Jetpack Compose",
@@ -711,6 +716,7 @@ export const projects: Project[] = ([
     type: "Android Mobile",
     role: "인수인계 후 단독 유지보수, 개발환경 현대화, 현장 데이터 정합성 개선",
     contribution: "인수인계 이후 100% 단독 전담",
+    contributionBadge: "인수인계 후 100% 단독",
     stack: [
       "Java",
       "Android SDK",
@@ -802,6 +808,7 @@ export const projects: Project[] = ([
     type: "On-Device AI",
     role: "딥러닝 모델 설계·학습·INT8 양자화 1인 단독 개발",
     contribution: "100% 단독 수행 (개념 공유 외 전 파이프라인 단독 설계 및 구현)",
+    contributionBadge: "100% 단독",
     stack: [
       "PyTorch",
       "Keras/TensorFlow",
@@ -922,6 +929,7 @@ export const projects: Project[] = ([
     type: "On-Device AI",
     role: "Android 실시간 추론 평가 앱·Vision SDK 설계 및 NPU 실기기 검증 1인 단독 개발",
     contribution: "100% 단독 수행 (개념 공유 외 전 파이프라인 단독 설계 및 구현)",
+    contributionBadge: "100% 단독",
     stack: [
       "NXP i.MX 8M Plus NPU",
       "NNAPI",

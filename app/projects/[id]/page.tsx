@@ -68,29 +68,17 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           <div className="project-meta-top">
             <span className="project-period">{project.period}</span>
             <span className="project-type-tag">{project.type}</span>
-          </div>
-          <h1 className="detail-title">{project.name}</h1>
-          <p className="detail-summary">{project.summary}</p>
-        </header>
-
-        <div className="detail-banner" role="img" aria-label={`${project.name} — ${project.type}`}>
-          <span className="detail-banner-type">{project.type}</span>
-          <span className="detail-banner-name">{project.name}</span>
-          <span className="detail-banner-period">{project.period}</span>
-          
-          <div className="detail-banner-meta-grid">
-            <div className="detail-banner-meta-col">
-              <span className="meta-label">담당 역할</span>
-              <span className="meta-value">{project.role}</span>
-            </div>
-            {project.contribution ? (
-              <div className="detail-banner-meta-col">
-                <span className="meta-label">기여도</span>
-                <span className="meta-value">{project.contribution}</span>
-              </div>
+            {project.contributionBadge ? (
+              <span className="contribution-badge">{project.contributionBadge}</span>
             ) : null}
           </div>
-        </div>
+          <h1 className="detail-title">{project.name}</h1>
+          <p className="detail-role">
+            <span className="sr-only">담당 역할: </span>
+            {project.role}
+          </p>
+          <p className="detail-summary">{project.summary}</p>
+        </header>
 
         {project.screenshots && project.screenshots.length > 0 ? (
           <section className="detail-section" aria-labelledby="screens-heading">

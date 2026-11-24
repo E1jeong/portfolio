@@ -252,6 +252,9 @@ export default function Home() {
                   <div className="project-meta-top">
                     <span className="project-period">{project.period}</span>
                     <span className="project-type-tag">{project.type}</span>
+                    {project.contributionBadge ? (
+                      <span className="contribution-badge">{project.contributionBadge}</span>
+                    ) : null}
                   </div>
                   <h3 className="project-card-title">{project.name}</h3>
                   <p className="project-card-summary">{project.summary}</p>
