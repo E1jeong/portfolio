@@ -253,9 +253,9 @@ export const projects: Project[] = ([
         challenge:
           "프레임별 모델 출력과 제품 인증 판정을 구분하고 IR 조명 안정화 이후의 입력으로 판정해야 하는 과제 존재",
         solution:
-          "내부 Maven(0.2.0@aar, 로컬 0.2.1 후보 검증)으로 배포한 Vision SDK(VisionEngine·inferSession)를 제품 앱 기능 브랜치에 연동해 IR 안정화 후 3프레임 평균 판정을 호스트 흐름에 적용",
+          "내부 Maven(0.2.1@aar)으로 배포한 Vision SDK(VisionEngine·inferSession)를 제품 앱 기능 브랜치에 연동해 IR 안정화 후 3프레임 평균 판정을 호스트 흐름에 적용",
         outcome:
-          "제품 앱 기능 브랜치에서 실기기 기본 동작 확인(2026-10-02, 10-23)\n0.2.0/0.2.1 컴파일·프로바이더 테스트·APK 자산 일치 확인 완료, 세부 실기기 체크리스트와 main 병합은 진행 중"
+          "제품 앱 기능 브랜치에서 0.2.1@aar 컴파일·프로바이더 테스트·APK 자산 확인 후 실기기 기본 동작 확인(2026-11-24)\n세부 체크리스트와 main 병합은 진행 중"
       },
       {
         title: "AIDL IPC 기반 외부 앱 연동 인터페이스 정비",
@@ -311,6 +311,17 @@ export const projects: Project[] = ([
           "카드 연동에서는 FeliCa 인식 결과와 인증 처리를 연결하고, 데이터 관리에서는 로컬 DB 저장·갱신과 메모리 조회 처리를 구성해 각 역할에 맞게 구현",
         outcome:
           "카드 입력·인증 연동과 로컬 데이터 저장·조회 기능을 구현하여 고객사 요구 카드 기능을 단말 앱에 통합"
+      },
+      {
+        title: "제품 사양서 검색 RAG 도구",
+        description:
+          "일본어·한국어 판과 여러 개정판으로 흩어진 제품 사양서·Q&A·이슈 문서를 개발 중 바로 찾기 위한 사내 검색 도구",
+        challenge:
+          "같은 사양이 언어별·개정판별 문서에 중복되어 키워드 검색만으로는 최신 근거를 찾기 어려운 과제 존재",
+        solution:
+          "문서 442건(33,365청크)에 dense·keyword 하이브리드 검색, 개정판 중복 제거, 한→일 질의 용어집, 로컬 재순위화 모델을 결합한 RAG MCP 서버 구축 및 팀원과 공유",
+        outcome:
+          "160문항 자체 평가셋으로 검색·재순위화를 튜닝해 hit@1 53%에서 70%로 개선 (dev 100문항 기준, 2026-12)"
       }
     ],
     learning:
@@ -913,6 +924,17 @@ export const projects: Project[] = ([
           "과거 Subject Group K-Fold 실험 후 현재는 고정 split의 인물·페어 누수를 검사\nIR Conv1 가중치 전이를 'mean'에서 'sum'으로 변경하여 초기 활성화 스케일 왜곡 방지",
         outcome:
           "인물 누수를 차단한 기존 6클래스 검증에서 단일 IR Validation ACER 0.05% 달성 (현재 12클래스 파이프라인과 구분 관리)"
+      },
+      {
+        title: "자체 얼굴 검출기 학습 (진행 중)",
+        description:
+          "상용 SDK 얼굴 검출기 의존을 줄이기 위한 YuNet-N 검출기 학습과 INT8 변환",
+        challenge:
+          "안티스푸핑 입력 crop을 만드는 얼굴 검출 단계가 상용 SDK에 의존하는 구조",
+        solution:
+          "YuNet-N 검출기를 학습해 Full INT8 TFLite로 변환",
+        outcome:
+          "고정 검증셋(6,173프레임) F1 99.75%(정밀도 99.82%·재현율 99.68%) 기록\n근거리 위치 오차와 오검출·장시간 구동 채택 검증이 남아 있어 제품 기본 검출기는 아직 상용 SDK"
       }
     ],
     learning:
@@ -941,13 +963,13 @@ export const projects: Project[] = ([
     ],
     highlights: [
       "기존 6클래스 고정 IR 모델을 NXP i.MX 8M Plus NPU(NNAPI)에서 invoke P50 10–11ms로 구동하고, 별도의 RGB/IR 듀얼 카메라 추론 파이프라인 구축",
-      "추론을 Vision SDK/AAR로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개에서 확장), 내부 Maven 0.2.0@aar 배포 및 제품 앱 기능 브랜치 연동 확인"
+      "추론을 Vision SDK/AAR로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개에서 확장), 내부 Maven 0.2.1@aar 배포 및 제품 앱 기능 브랜치 연동 확인"
     ],
     outcomes: [
       "과거 6클래스 고정 IR NPU invoke P50 10–11ms와 2026-07-31 앱 End-to-End P50 47–49ms 검증 (최신 SDK 성능과 별개)"
     ],
     evidence: [
-      "Career-Hub android-anti-spoofing-lab Evidence: Vision SDK 0.2.0@aar / 0.2.1 후보 및 2026-11-20 테스트 기록 (220개 JVM 테스트)",
+      "Career-Hub android-anti-spoofing-lab Evidence: Vision SDK Nexus 0.2.1@aar (2026-11-23), NPro 기본 동작 사용자 확인 (2026-11-24), 2026-11-20 테스트 기록 (220개 JVM 테스트), YuNet 검출 지연·일본 현장 테스트 빌드 (2026-12-03 반영)",
       "실기기 NXP i.MX 8M Plus NPU 회귀 테스트 로그 (2026-07-28)"
     ],
     confidence: "git",
@@ -962,7 +984,7 @@ export const projects: Project[] = ([
       "NNAPI 캐싱 장애 원인을 분석해 캐시를 비활성화하고 CPU 조용한 폴백 차단"
     ],
     result:
-      "과거 6클래스 고정 IR 모델 NPU invoke P50 10–11ms, 2026-07-31 앱 End-to-End P50 47–49ms 기록 (최신 SDK 성능과 별개)\nVision SDK는 내부 Maven(0.2.0@aar, 로컬 0.2.1 후보 검증)으로 배포되어 2026-11-20 기록상 모듈 전체 220개 JVM 테스트를 통과했고, 제품 앱 기능 브랜치에서 실기기 기본 동작 확인 후 세부 검증 진행 중",
+      "과거 6클래스 고정 IR 모델 NPU invoke P50 10–11ms, 2026-07-31 앱 End-to-End P50 47–49ms 기록 (최신 SDK 성능과 별개)\nVision SDK는 내부 Maven(0.2.1@aar)으로 배포되어 2026-11-20 기록상 모듈 전체 220개 JVM 테스트를 통과했고, 제품 앱 기능 브랜치에서 실기기 기본 동작 확인(2026-11-24) 후 세부 검증 진행 중",
     metrics: [
       {
         label: "6클래스 NPU 모델 invoke",
@@ -972,7 +994,7 @@ export const projects: Project[] = ([
       {
         label: "모듈 전체 JVM 테스트",
         value: "220개",
-        description: "2026-11-20 회사 기록, 0.2.1 후보 기준"
+        description: "2026-11-20 회사 기록, 0.2.1 빌드 기준"
       },
       {
         label: "얼굴인증 NPU 위임",
@@ -1004,7 +1026,7 @@ export const projects: Project[] = ([
       {
         step: "03",
         title: "Vision SDK & Regression Tests",
-        desc: "추론·세션 판정을 SDK/AAR(내부 Maven 0.2.0@aar)로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과\n제품 앱 기능 브랜치 기본 동작 확인"
+        desc: "추론·세션 판정을 SDK/AAR(내부 Maven 0.2.1@aar)로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과\n제품 앱 기능 브랜치 기본 동작 확인"
       }
     ],
     repositories: [
@@ -1035,7 +1057,7 @@ export const projects: Project[] = ([
         solution:
           "VisionEngine.create·inferSession으로 SDK 진입점을 구성하고, 제품 세션은 IR 조명 요청 후 안정화 프레임과 3프레임 평균을 거쳐 LIVE/SPOOF/ERROR 결과 반환",
         outcome:
-          "내부 Maven(0.2.0@aar, 로컬 0.2.1 후보 검증) 배포 및 제품 앱 기능 브랜치 실기기 기본 동작 확인(2026-10-02, 10-23)\nLab 회귀·캘리브레이션 정합성과 제품 세부 체크리스트는 진행 중"
+          "내부 Maven(0.2.1@aar) 배포 및 제품 앱 기능 브랜치 실기기 기본 동작 확인(2026-11-24)\n제품 세부 체크리스트와 main 병합은 진행 중"
       },
       {
         title: "NNAPI 캐싱 실패 원인 분석과 CPU 폴백 차단",
@@ -1057,7 +1079,29 @@ export const projects: Project[] = ([
         solution:
           "초기에는 AI를 활용해 100회 캡처 스케줄, LIVE 79.9% Rejected vs 80.0% Allowed 판정 경계, 24-bit BMP 헤더·4바이트 row padding·바이트 오더를 검증하는 17개 JVM 테스트 구축\n이후 SDK 전처리·세션 상태와 앱 테스트로 확장",
         outcome:
-          "초기 17개 테스트 이후 SDK·앱으로 범위 확장\n2026-11-20 회사 기록상 0.2.1 후보 기준 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개)"
+          "초기 17개 테스트 이후 SDK·앱으로 범위 확장\n2026-11-20 회사 기록상 0.2.1 빌드 기준 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개)"
+      },
+      {
+        title: "얼굴 검출 지연 원인 규명과 네이티브 전처리",
+        description:
+          "YuNet INT8/NNAPI 얼굴 검출의 단말 지연을 구간별로 분석하고 전·후처리 경로 최적화",
+        challenge:
+          "검출 지연이 NPU 폴백처럼 보였지만 실제 원인을 확인해야 하는 과제 존재",
+        solution:
+          "지연 원인이 NPU 폴백이 아니라 Java 전·후처리임을 규명하고 양자화 LUT·활성 영역 letterbox 패킹·버퍼 일괄 처리와 JNI/C++ 단일 패스 전처리 적용",
+        outcome:
+          "검출 지연 약 55–60ms에서 11.4–12.1ms로 단축 (83/83 노드 NNAPI 단일 파티션, 2026-11-24 실기기)\n자체 검출기 채택 검증은 진행 중"
+      },
+      {
+        title: "일본 현장 테스트용 배포 빌드",
+        description:
+          "현장 테스트 단말에서 공격 샘플을 수집하고 앱을 교체할 수 있도록 구성한 배포 빌드",
+        challenge:
+          "개발용 보정·테스트 메뉴를 숨긴 채 현장에서 대용량 샘플을 내보내고 앱을 업데이트해야 하는 과제 존재",
+        solution:
+          "숨김 보정·테스트 메뉴 잠금, 공격 샘플 수집 게이트, 세션별 USB zip 내보내기, 저장 공간 90% 한도, 제품 앱과 같은 순서로 동작하는 USB 앱 업데이터 구현",
+        outcome:
+          "1,969샘플(1.34GB)을 16분 49초에 내보내 비압축 32분 대비 약 절반으로 단축\n실기기 양방향 업데이트 검증 후 현장 테스트용으로 전달 (2026-12)"
       },
       {
         title: "평가 앱 온디바이스 1:N 얼굴인증 테스트",
@@ -1089,7 +1133,8 @@ export const experiences: Experience[] = [
     points: [
       "UBio-Vision: 자체 안티스푸핑 모델과 NPU 추론 구현\n12클래스 확장 검증셋 ACER 0.41%(NPU INT8, 2026-10-14), 과거 6클래스 단일 IR Validation 0.05%(07-23) 기록",
       "UBio-N Face Pro: 일본 고객사향 단말 앱의 AIDL IPC, EAP-TLS 인증서 구성, JSON 파싱 방어, DB 암호화 전담 및 6차 릴리즈 납품 검수 통과",
-      "Vision SDK/AAR(내부 Maven 0.2.0@aar)로 추론·세션 판정을 분리하고 회귀 테스트 확장 (2026-11-20 회사 기록: 220개 JVM 테스트 통과)\n제품 앱 기능 브랜치에 연동해 실기기 기본 동작 확인"
+      "Vision SDK/AAR(내부 Maven 0.2.1@aar)로 추론·세션 판정을 분리하고 회귀 테스트 확장 (2026-11-20 회사 기록: 220개 JVM 테스트 통과)\n제품 앱 기능 브랜치에 연동해 실기기 기본 동작 확인",
+      "기술 세미나 발표: 안티스푸핑 AI 모델·SDK 기술 소개(일본 고객사, 2026.11), 업무 자동화 도구 활용(기술연구소, 2026.05)"
     ]
   },
   {
