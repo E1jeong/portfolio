@@ -26,7 +26,6 @@ This is a code-navigation and safety guide, not project history. Product context
 
 ### Engineering Hygiene
 - Keep TypeScript checks clean (`tsc --noEmit`).
-- Do not mix unrelated refactors into a requested change.
 
 ## Verify
 
