@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects } from "../../../data/portfolio";
+import { projects, type PipelineStep, type ProjectFeature, type ProjectMetric } from "../../../data/portfolio";
 import ScreenshotCarousel from "./ScreenshotCarousel";
 
 type ProjectDetailPageProps = {
@@ -43,6 +44,97 @@ export async function generateMetadata({
   };
 }
 
+type DetailBlockProps = {
+  heading?: "h2" | "h3";
+  headingId?: string;
+};
+
+function ProjectMetrics({ metrics, heading: Heading = "h2", headingId = "metrics-heading" }: DetailBlockProps & { metrics: ProjectMetric[] }) {
+  return (
+    <section className={Heading === "h2" ? "detail-section" : "case-study-block"} aria-labelledby={headingId}>
+      <Heading id={headingId} className="detail-section-title">정량적 검증 성과 지표</Heading>
+      <div className="detail-metrics-grid">
+        {metrics.map((m) => (
+          <div key={m.label} className="detail-metric-card">
+            <div className="detail-metric-val">{m.value}</div>
+            <div className="detail-metric-lbl">{m.label}</div>
+            {m.description && <div className="detail-metric-sub">{m.description}</div>}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProjectPipeline({ pipelineSteps, heading: Heading = "h2", headingId = "pipeline-heading" }: DetailBlockProps & { pipelineSteps: PipelineStep[] }) {
+  const ItemHeading = Heading === "h2" ? "h3" : "h4";
+
+  return (
+    <section className={Heading === "h2" ? "detail-section" : "case-study-block"} aria-labelledby={headingId}>
+      <Heading id={headingId} className="detail-section-title">엔드투엔드 파이프라인 아키텍처</Heading>
+      <div className="detail-pipeline-flow">
+        {pipelineSteps.map((step) => (
+          <div key={step.step} className="pipeline-step-card">
+            <div className="pipeline-step-header">
+              <span className="pipeline-step-num">{step.step}</span>
+              <ItemHeading className="pipeline-step-title">{step.title}</ItemHeading>
+            </div>
+            <p className="pipeline-step-desc">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProjectFeatures({ features, heading: Heading = "h2", headingId = "features-heading" }: DetailBlockProps & { features: ProjectFeature[] }) {
+  const ItemHeading = Heading === "h2" ? "h3" : "h4";
+
+  return (
+    <section className={Heading === "h2" ? "detail-section" : "case-study-block"} aria-labelledby={headingId}>
+      <Heading id={headingId} className="detail-section-title">주요 개발 기능 및 기술 솔루션</Heading>
+      <div className="features-container">
+        {features.map((feature, idx) => (
+          <div key={idx} className="feature-card">
+            <div className="feature-card-head">
+              <span className="feature-card-index">{String(idx + 1).padStart(2, "0")}</span>
+              <div className="feature-card-headings">
+                <ItemHeading className="feature-card-title">{feature.title}</ItemHeading>
+                <p className="feature-card-description">{feature.description}</p>
+              </div>
+            </div>
+
+            <div className="feature-card-body">
+              <div className="feature-challenge-section">
+                <div className="step-badge-wrapper">
+                  <span className="step-badge badge-challenge">문제 상황</span>
+                </div>
+                <div className="step-content text-challenge">{feature.challenge}</div>
+              </div>
+
+              <div className="feature-solution-section">
+                <div className="solution-group">
+                  <div className="step-badge-wrapper">
+                    <span className="step-badge badge-solution">해결 방법 &amp; 로직</span>
+                  </div>
+                  <div className="step-content text-solution">{feature.solution}</div>
+                </div>
+
+                <div className="outcome-group">
+                  <div className="step-badge-wrapper">
+                    <span className="step-badge badge-outcome">결과 및 성과</span>
+                  </div>
+                  <div className="step-content text-outcome">{feature.outcome}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { id } = await params;
   const currentIndex = projects.findIndex((project) => project.id === id);
@@ -54,6 +146,8 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
   const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
   const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
+  const { caseStudies, heroOutcome, heroScreenshot } = project;
+  const heroLinks = project.heroLinks ?? caseStudies;
 
   return (
     <main className="detail-page">
@@ -64,20 +158,46 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </Link>
         </div>
 
-        <header className="detail-hero">
-          <div className="project-meta-top">
-            <span className="project-period">{project.period}</span>
-            <span className="project-type-tag">{project.type}</span>
-            {project.contributionBadge ? (
-              <span className="contribution-badge">{project.contributionBadge}</span>
+        <header className={heroScreenshot ? "detail-hero detail-hero--with-screenshot" : "detail-hero"}>
+          <div>
+            <div className="project-meta-top">
+              <span className="project-period">{project.period}</span>
+              <span className="project-type-tag">{project.type}</span>
+              {project.contributionBadge ? (
+                <span className="contribution-badge">{project.contributionBadge}</span>
+              ) : null}
+            </div>
+            <h1 className="detail-title">{project.name}</h1>
+            <p className="detail-role">
+              <span className="sr-only">담당 역할: </span>
+              {project.role}
+            </p>
+            {heroOutcome ? (
+              <p className="detail-hero-outcome">{heroOutcome}</p>
+            ) : (
+              <p className="detail-summary">{project.summary}</p>
+            )}
+            {heroLinks?.length ? (
+              <nav className="detail-case-nav" aria-label="상세 섹션 바로가기">
+                {heroLinks.map(({ id, title }) => (
+                  <a key={id} href={`#${id}`}>{title} ↓</a>
+                ))}
+              </nav>
             ) : null}
           </div>
-          <h1 className="detail-title">{project.name}</h1>
-          <p className="detail-role">
-            <span className="sr-only">담당 역할: </span>
-            {project.role}
-          </p>
-          <p className="detail-summary">{project.summary}</p>
+          {heroScreenshot ? (
+            <figure className="detail-hero-screenshot">
+              <Image
+                src={heroScreenshot.src}
+                alt={heroScreenshot.alt}
+                width={heroScreenshot.width}
+                height={heroScreenshot.height}
+                sizes="(min-width: 760px) 240px, 220px"
+                loading="eager"
+              />
+              <figcaption>{heroScreenshot.caption}</figcaption>
+            </figure>
+          ) : null}
         </header>
 
         {project.screenshots && project.screenshots.length > 0 ? (
@@ -87,39 +207,21 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </section>
         ) : null}
 
-        {/* 1. Quantitative Performance Metrics Grid */}
-        {project.metrics && project.metrics.length > 0 ? (
-          <section className="detail-section" aria-labelledby="metrics-heading">
-            <h2 id="metrics-heading" className="detail-section-title">정량적 검증 성과 지표</h2>
-            <div className="detail-metrics-grid">
-              {project.metrics.map((m) => (
-                <div key={m.label} className="detail-metric-card">
-                  <div className="detail-metric-val">{m.value}</div>
-                  <div className="detail-metric-lbl">{m.label}</div>
-                  {m.description && <div className="detail-metric-sub">{m.description}</div>}
-                </div>
-              ))}
-            </div>
-          </section>
+        {caseStudies ? (
+          caseStudies.map((study) => (
+            <section key={study.id} id={study.id} className="detail-section detail-case-study" aria-labelledby={`${study.id}-heading`}>
+              <h2 id={`${study.id}-heading`} className="case-study-title">{study.title}</h2>
+              <ProjectMetrics metrics={study.metrics} heading="h3" headingId={`${study.id}-metrics`} />
+              <ProjectPipeline pipelineSteps={study.pipelineSteps} heading="h3" headingId={`${study.id}-pipeline`} />
+              <ProjectFeatures features={study.features} heading="h3" headingId={`${study.id}-features`} />
+              <p className="case-study-result">{study.result}</p>
+            </section>
+          ))
         ) : null}
 
-        {/* 2. Pipeline Flow for Complex AI / Systems */}
-        {project.pipelineSteps && project.pipelineSteps.length > 0 ? (
-          <section className="detail-section" aria-labelledby="pipeline-heading">
-            <h2 id="pipeline-heading" className="detail-section-title">엔드투엔드 파이프라인 아키텍처</h2>
-            <div className="detail-pipeline-flow">
-              {project.pipelineSteps.map((step) => (
-                <div key={step.step} className="pipeline-step-card">
-                  <div className="pipeline-step-header">
-                    <span className="pipeline-step-num">{step.step}</span>
-                    <h3 className="pipeline-step-title">{step.title}</h3>
-                  </div>
-                  <p className="pipeline-step-desc">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
+        {!caseStudies && project.metrics?.length ? <ProjectMetrics metrics={project.metrics} /> : null}
+
+        {!caseStudies && project.pipelineSteps?.length ? <ProjectPipeline pipelineSteps={project.pipelineSteps} /> : null}
 
         {/* 3. Dual-Repository / Multi-Module Boundaries */}
         {project.repositories && project.repositories.length > 0 ? (
@@ -163,49 +265,8 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </section>
         ) : null}
 
-        {/* 7. Key Developed Features (Challenge / Solution / Outcome) */}
-        {project.features && project.features.length > 0 ? (
-          <section className="detail-section" aria-labelledby="features-heading">
-            <h2 id="features-heading" className="detail-section-title">주요 개발 기능 및 기술 솔루션</h2>
-            <div className="features-container">
-              {project.features.map((feature, idx) => (
-                <div key={idx} className="feature-card">
-                  <div className="feature-card-head">
-                    <span className="feature-card-index">{String(idx + 1).padStart(2, "0")}</span>
-                    <div className="feature-card-headings">
-                      <h3 className="feature-card-title">{feature.title}</h3>
-                      <p className="feature-card-description">{feature.description}</p>
-                    </div>
-                  </div>
-
-                  <div className="feature-card-body">
-                    <div className="feature-challenge-section">
-                      <div className="step-badge-wrapper">
-                        <span className="step-badge badge-challenge">문제 상황</span>
-                      </div>
-                      <div className="step-content text-challenge">{feature.challenge}</div>
-                    </div>
-
-                    <div className="feature-solution-section">
-                      <div className="solution-group">
-                        <div className="step-badge-wrapper">
-                          <span className="step-badge badge-solution">해결 방법 &amp; 로직</span>
-                        </div>
-                        <div className="step-content text-solution">{feature.solution}</div>
-                      </div>
-
-                      <div className="outcome-group">
-                        <div className="step-badge-wrapper">
-                          <span className="step-badge badge-outcome">결과 및 성과</span>
-                        </div>
-                        <div className="step-content text-outcome">{feature.outcome}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+        {!caseStudies && project.features?.length ? (
+          <ProjectFeatures features={project.features} />
         ) : null}
 
         {/* 8. Result */}

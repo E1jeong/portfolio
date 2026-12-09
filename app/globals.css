@@ -686,6 +686,90 @@ a {
   margin-bottom: 44px;
 }
 
+.detail-hero--with-screenshot {
+  display: grid;
+  gap: 24px;
+}
+
+.detail-hero-screenshot {
+  max-width: 220px;
+  margin: 0;
+}
+
+.detail-hero-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.detail-hero-screenshot figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.detail-hero-outcome {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.detail-case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+
+.detail-case-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.detail-case-study,
+.detail-section-title {
+  scroll-margin-top: 24px;
+}
+
+.case-study-title {
+  margin-bottom: 20px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4vw, 2rem);
+  font-weight: 800;
+}
+
+.case-study-block + .case-study-block {
+  margin-top: 32px;
+}
+
+.case-study-result {
+  margin-bottom: 24px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+@media (min-width: 760px) {
+  .detail-hero--with-screenshot {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .detail-hero-screenshot {
+    max-width: 100%;
+  }
+}
+
 .detail-title {
   font-family: var(--font-display);
   max-width: 760px;

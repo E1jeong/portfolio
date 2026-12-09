@@ -34,6 +34,15 @@ export type ProjectScreenshot = {
   height: number;
 };
 
+export type ProjectCaseStudy = {
+  id: string;
+  title: string;
+  metrics: ProjectMetric[];
+  pipelineSteps: PipelineStep[];
+  features: ProjectFeature[];
+  result: string;
+};
+
 export type Project = {
   id: string;
   name: string;
@@ -56,6 +65,10 @@ export type Project = {
   metrics?: ProjectMetric[];
   pipelineSteps?: PipelineStep[];
   repositories?: RepositoryInfo[];
+  heroOutcome?: string;
+  heroLinks?: { id: string; title: string }[];
+  heroScreenshot?: ProjectScreenshot;
+  caseStudies?: ProjectCaseStudy[];
   screenshots?: ProjectScreenshot[];
   learning: string;
   publicDisclosure: string;
@@ -169,8 +182,7 @@ export const skillGroups = [
 ];
 
 const projectOrder = [
-  "anti-spoofing-ai",
-  "vision-sdk",
+  "ubio-vision",
   "ubio-n-face-pro",
   "fisherlotto",
   "plocare",
@@ -183,10 +195,235 @@ const projectRank = (id: string) => {
   return index === -1 ? projectOrder.length : index;
 };
 
+const visionModelAcer = {
+  label: "12클래스 검증 ACER",
+  value: "0.41%",
+  description: "2026-10-14, 확장 검증셋 5,375장 NPU INT8"
+} satisfies ProjectMetric;
+
+const visionSdkTests = {
+  label: "모듈 전체 JVM 테스트",
+  value: "220개",
+  description: "2026-11-20 회사 기록, 0.2.1 빌드 기준"
+} satisfies ProjectMetric;
+
+const visionModelCaseStudy = {
+  id: "model-development",
+  title: "모델 개발",
+  result: "12클래스 확장 검증셋에서 live·덴탈 2종 통과 정책 기준 ACER 0.41%(NPU INT8, Float32 0.40%) 기록\n인쇄물 재현율은 이전 split 대비 73.68% → 92.32% (2026-10-14)",
+  metrics: [
+    visionModelAcer,
+    {
+      label: "단일 IR ACER",
+      value: "0.05%",
+      description: "2026-07-23, 6클래스 단일 IR Validation (현재 12클래스와 구분)"
+    },
+    {
+      label: "인쇄물 재현율",
+      value: "92.32%",
+      description: "2026-10-14, 이전 split 73.68% 대비"
+    }
+  ],
+  pipelineSteps: [
+    {
+      step: "01",
+      title: "Dataset & Leakage Prevention",
+      desc: "과거 6클래스 Group K-Fold 실험에서 현재 12클래스 단일 IR 고정 split·인물/페어 누수 검사로 전환"
+    },
+    {
+      step: "02",
+      title: "Model Architecture & Tuning",
+      desc: "MobileNetV2 단일 IR 모델과 학습용 보조 head 구성, Conv1 sum 가중치 전이로 활성화 스케일 보존"
+    },
+    {
+      step: "03",
+      title: "INT8 PTQ & NPU Export",
+      desc: "학습용 보조 head 제거 후 TFLite INT8 배포\n과거 07-23 단일 IR 검증 split의 ACER 동등성을 별도 기록"
+    }
+  ],
+  features: [
+    {
+      title: "자체 안티스푸핑 모델의 INT8 양자화 및 NPU 배포",
+      description:
+        "임베디드 NPU 하드웨어 구동을 위해 32비트 부동소수점 모델을 8비트 정수형으로 양자화(Post-Training Quantization)",
+      challenge:
+        "초기 PyTorch ai_edge_quantizer 경로의 Float32 덮어쓰기 오류를 바로잡자 실제 INT8 ACER 50% 확인",
+      solution:
+        "초기 PyTorch/MobileNetV3에서 Hardswish를 ReLU로 교체하고 SE 블록을 비활성화하는 구조 개조 실험 수행\nKeras/MobileNetV2 기반 TFLite INT8 및 NPU-friendly export 경로로 전환",
+      outcome:
+        "2026-07-23 6클래스 단일 IR Validation split에서 Float32·INT8·NPU-friendly 모두 ACER 0.05% 기록\n다중 클래스 정확도나 모든 모델의 양자화 성능 동등성을 뜻하지 않음\n별도로 진행한 2026-08-14 Sony MCT 실험은 Validation ACER 12.32%로 배포 목표 미달"
+    },
+    {
+      title: "NPU 평가 스크립트 정규화 버그 규명",
+      description:
+        "NPU-friendly 모델 평가에서 나타난 비정상 지표의 근본 원인(Root Cause) 추적 및 해결",
+      challenge:
+        "NPU-friendly 모델 평가 시 정상 얼굴을 공격으로 오인하는 BPCER이 30~60%로 폭등",
+      solution:
+        "지표 폭등 원인이 모델 결함이 아닌 평가 스크립트 입력 정규화 범위 불일치임을 역추적해 수식 보정",
+      outcome:
+        "입력 정규화를 보정해 유효한 평가를 복원\n일부 과거 fold의 Float32 근접 결과를 전체 모델의 동등 성능으로 일반화하지 않음"
+    },
+    {
+      title: "인물·페어 누수 검사와 IR 1채널 가중치 전이 최적화",
+      description:
+        "데이터셋 구축 시 인물 데이터 누수를 방지하고 단일 IR 센서 입력에 최적화된 합성곱 가중치 변환 설계",
+      challenge:
+        "동일 인물의 프레임이 Train과 Val/Test에 섞여 들어갈 경우 지표가 과도하게 낙관적으로 왜곡(Data Leakage)되고, 1채널 IR 이미지 주입 시 기존 3채널 사전학습 모델의 Conv1 활성화 스케일이 왜곡되는 문제 발생",
+      solution:
+        "과거 Subject Group K-Fold 실험 후 현재는 고정 split의 인물·페어 누수를 검사\nIR Conv1 가중치 전이를 'mean'에서 'sum'으로 변경하여 초기 활성화 스케일 왜곡 방지",
+      outcome:
+        "인물 누수를 차단한 기존 6클래스 검증에서 단일 IR Validation ACER 0.05% 달성 (현재 12클래스 파이프라인과 구분 관리)"
+    },
+    {
+      title: "자체 얼굴 검출기 학습 (진행 중)",
+      description:
+        "상용 SDK 얼굴 검출기 의존을 줄이기 위한 YuNet-N 검출기 학습과 INT8 변환",
+      challenge:
+        "안티스푸핑 입력 crop을 만드는 얼굴 검출 단계가 상용 SDK에 의존하는 구조",
+      solution:
+        "YuNet-N 검출기를 학습해 Full INT8 TFLite로 변환",
+      outcome:
+        "고정 검증셋(6,173프레임) F1 99.75%(정밀도 99.82%·재현율 99.68%) 기록\n근거리 위치 오차와 오검출·장시간 구동 채택 검증이 남아 있어 제품 기본 검출기는 아직 상용 SDK"
+    }
+  ]
+} satisfies ProjectCaseStudy;
+
+const visionSdkCaseStudy = {
+  id: "sdk-integration",
+  title: "Android SDK·제품 연동",
+  result: "과거 6클래스 고정 IR 모델 NPU invoke P50 10–11ms, 2026-07-31 앱 End-to-End P50 47–49ms 기록 (최신 SDK 성능과 별개)\n자체 기획한 WebRTC PoC에서 평가 앱·시그널링 서버·KMP Desktop 운영자 앱을 연결해 사내망 양방향 영상·음성 통화를 실기기로 확인 (2026.07~12)",
+  metrics: [
+    visionSdkTests,
+    {
+      label: "6클래스 NPU 모델 invoke",
+      value: "P50 10–11ms",
+      description: "과거 6클래스 고정 IR 모델, NXP NPU(NNAPI)\n최신 SDK 측정 아님"
+    },
+    {
+      label: "얼굴인증 NPU 위임",
+      value: "31/31",
+      description: "평가 앱 테스트, mobilenet_emore_npu_int8.tflite\nCPU 폴백 없음"
+    },
+    {
+      label: "동일인 유사도",
+      value: "~90%",
+      description: "실기기 관찰 평균(최대 93%)\nFAR/FRR·인증 임계값 아님"
+    },
+    {
+      label: "얼굴인증 모델 크기",
+      value: "3.66 MB",
+      description: "Full INT8, 500장 실얼굴 PTQ 캘리브레이션"
+    }
+  ],
+  pipelineSteps: [
+    {
+      step: "01",
+      title: "Real-time Dual Stream Pipeline",
+      desc: "Android 타깃 단말에서 RGB/IR 150ms 프레임 페어링 및 3-Executor 스레드 분리(카메라/검출/추론)"
+    },
+    {
+      step: "02",
+      title: "NPU Verification",
+      desc: "NNAPI 캐싱 비활성화와 CPU 조용한 폴백 차단으로 NPU 실행 경로를 그대로 검증"
+    },
+    {
+      step: "03",
+      title: "Vision SDK & Regression Tests",
+      desc: "추론·세션 판정을 SDK/AAR(내부 Maven 0.2.1@aar)로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과\n제품 앱 기능 브랜치 기본 동작 확인"
+    }
+  ],
+  features: [
+    {
+      title: "Android 실시간 RGB/IR 듀얼 카메라 추론 파이프라인 및 스레드 격리",
+      description:
+        "하드웨어 단말에서 실시간으로 유입되는 RGB 및 IR 카메라 스트림을 동기화하고 온디바이스 NPU 추론을 수행하는 Android 애플리케이션 구현",
+      challenge:
+        "초당 30프레임의 듀얼 카메라 콜백에서 YUV→Bitmap 변환과 NNAPI 추론이 메인/카메라 스레드를 점유하여 프레임 드랍 및 UI 프리징 발생",
+      solution:
+        "카메라 수신, 전처리/디텍션, NPU 추론을 3개의 Single-thread Executor로 분리하고, 150ms 타임스탬프 허용 오차(MAX_PAIR_DELTA_NS) 기반 프레임 페어링 큐 설계",
+      outcome:
+        "부하 발생 시 프레임을 의도적으로 드롭해 카메라 콜백과 추론 큐 적체를 차단하고, RGB/IR 페어링과 NPU 추론 분리 완료 (기존 6클래스 고정 IR 모델 invoke P50 10–11ms 달성)"
+    },
+    {
+      title: "재사용 가능한 Vision SDK/AAR와 제품 세션 계약",
+      description:
+        "호스트 카메라·검출·캘리브레이션과 모델 로딩·전처리·추론·판정 책임 분리",
+      challenge:
+        "검증 앱의 프레임별 진단과 제품의 최종 인증 판정을 구분하고, 호스트마다 다른 전처리 가정을 줄여야 하는 과제 존재",
+      solution:
+        "VisionEngine.create·inferSession으로 SDK 진입점을 구성하고, 제품 세션은 IR 조명 요청 후 안정화 프레임과 3프레임 평균을 거쳐 LIVE/SPOOF/ERROR 결과 반환",
+      outcome:
+        "내부 Maven(0.2.1@aar) 배포 및 제품 앱 기능 브랜치 실기기 기본 동작 확인(2026-11-24)\n사내 두 번째 단말 앱에도 연동해 화면 재생 공격에 대한 세션 판정을 실기기로 확인(2026-12-08)\n첫 제품 앱의 세부 체크리스트와 main 병합은 진행 중"
+    },
+    {
+      title: "NNAPI 캐싱 실패 원인 분석과 CPU 폴백 차단",
+      description:
+        "하드웨어 가속기(NPU) 런타임 드라이버 장애의 근본 원인(Root Cause) 추적 및 해결",
+      challenge:
+        "타깃 보드 NPU 드라이버에서 NNAPI 컴파일 캐싱 활성화 시 런타임 실패(ANEURALNETWORKS_OP_FAILED) 발생",
+      solution:
+        "VSI NPU 드라이버의 캐싱 오류 확인 후 캐시 비활성화 및 CPU 조용한 폴백(Silent fallback) 차단",
+      outcome:
+        "NPU 준비 실패를 숨기지 않는 검증 경로 확보"
+    },
+    {
+      title: "AI 활용 경계값 회귀 테스트와 Vision SDK 분리",
+      description:
+        "실제 하드웨어의 미세 확률 변동과 바이너리 파일 입출력의 정합성을 검증하는 단위 테스트 스위트 구축",
+      challenge:
+        "화면 표시 라이브니스 확률의 실시간 변동으로 육안 검증이 불가능한 경계값(Threshold) 판정과 커스텀 24-bit BMP 바이트 패딩 에러를 수동 테스트로 검출하기 어려운 한계 존재",
+      solution:
+        "초기에는 AI를 활용해 100회 캡처 스케줄, LIVE 79.9% Rejected vs 80.0% Allowed 판정 경계, 24-bit BMP 헤더·4바이트 row padding·바이트 오더를 검증하는 17개 JVM 테스트 구축\n이후 SDK 전처리·세션 상태와 앱 테스트로 확장",
+      outcome:
+        "초기 17개 테스트 이후 SDK·앱으로 범위 확장\n2026-11-20 회사 기록상 0.2.1 빌드 기준 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개)"
+    },
+    {
+      title: "얼굴 검출 지연 원인 규명과 네이티브 전처리",
+      description:
+        "YuNet INT8/NNAPI 얼굴 검출의 단말 지연을 구간별로 분석하고 전·후처리 경로 최적화",
+      challenge:
+        "검출 지연이 NPU 폴백처럼 보였지만 실제 원인을 확인해야 하는 과제 존재",
+      solution:
+        "지연 원인이 NPU 폴백이 아니라 Java 전·후처리임을 규명하고 양자화 LUT·활성 영역 letterbox 패킹·버퍼 일괄 처리와 JNI/C++ 단일 패스 전처리 적용",
+      outcome:
+        "검출 지연 약 55–60ms에서 11.4–12.1ms로 단축 (83/83 노드 NNAPI 단일 파티션, 2026-11-24 실기기)\n자체 검출기 채택 검증은 진행 중"
+    },
+    {
+      title: "일본 현장 테스트용 배포 빌드",
+      description:
+        "현장 테스트 단말에서 공격 샘플을 수집하고 앱을 교체할 수 있도록 구성한 배포 빌드",
+      challenge:
+        "개발용 보정·테스트 메뉴를 숨긴 채 현장에서 대용량 샘플을 내보내고 앱을 업데이트해야 하는 과제 존재",
+      solution:
+        "숨김 보정·테스트 메뉴 잠금, 공격 샘플 수집 게이트, 세션별 USB zip 내보내기, 저장 공간 90% 한도, 제품 앱과 같은 순서로 동작하는 USB 앱 업데이터 구현",
+      outcome:
+        "1,969샘플(1.34GB)을 16분 49초에 내보내 비압축 32분 대비 약 절반으로 단축\n실기기 양방향 업데이트 검증 후 현장 테스트용으로 전달 (2026-12)"
+    },
+    {
+      title: "평가 앱 온디바이스 1:N 얼굴인증 테스트",
+      description:
+        "안티스푸핑 검증 앱에서 1:N 매칭 파이프라인을 구현해 본 실험 기능",
+      challenge:
+        "기존 MobileFaceNet의 PReLU가 NPU에서 연산이 분해되고, 비얼굴 캘리브레이션으로 특징이 붕괴하는 제약 존재",
+      solution:
+        "ReLU MobileNet 백본으로 전환하고 ArcFace Emore 가중치를 NPU 제약에 맞춰 재구성\n500장 실얼굴 INT8 PTQ와 평가 앱의 5-point 정렬·Room 1:N 검색을 연결",
+      outcome:
+        "평가 앱에서 실기기 NPU 구동 확인\n제품 인증이 아닌 테스트 범위"
+    }
+  ]
+} satisfies ProjectCaseStudy;
+
+
 export const projects: Project[] = ([
   {
     id: "ubio-n-face-pro",
     name: "UBio-N Face Pro",
+    heroOutcome: "6차 릴리즈 고객사 검수 통과 및 검수 이슈 전건 해결 (2인 공동 담당)",
+    heroLinks: [
+      { id: "features-heading", title: "주요 기능" },
+      { id: "result-heading", title: "검수 결과" }
+    ],
     summary:
       "일본 고객사 출입통제 플랫폼 요구사항을 Android 단말 앱에 통합한 프로덕션 앱 프로젝트",
     period: "2025.07 - 현재",
@@ -812,314 +1049,86 @@ export const projects: Project[] = ([
       "인수인계 전후 코드 경계를 구분해 본인 구현 범위와 전체 소스를 공개할 수 있습니다"
   },
   {
-    id: "anti-spoofing-ai",
-    name: "UBio-Vision Model",
+    id: "ubio-vision",
+    name: "UBio-Vision",
     summary:
-      "출입통제 단말기의 위조 얼굴을 판별하는 자체 딥러닝 모델(UBio-Vision)을 상용 SDK 없이 개발하고, 데이터셋 설계부터 학습·평가·INT8 양자화·NPU 배포용 export까지 수행한 On-Device AI 프로젝트",
+      "출입통제 단말용 안티스푸핑 모델의 데이터셋 설계·학습부터 INT8 양자화, NPU 검증, Android SDK 제품 연동까지 수행한 프로젝트",
+    heroOutcome: "자체 학습한 모델을 NPU에서 검증하고, Vision SDK를 사내 단말 앱 2곳에 연동해 실기기 동작을 확인",
+    heroScreenshot: {
+      src: "/projects/ubio-vision/demo-masked.webp",
+      alt: "얼굴과 배경을 흐리게 처리한 평가 앱 화면. RGB 영상의 녹색 검출 박스와 우측 상단 IR 미리보기가 보임",
+      caption: "평가 앱의 RGB·IR 입력과 프레임별 라이브니스 점수",
+      width: 720,
+      height: 1279
+    },
     period: "2026.06 - 현재",
     type: "On-Device AI",
-    role: "딥러닝 모델 설계·학습·INT8 양자화 1인 단독 개발",
-    contribution: "100% 단독 수행 (개념 공유 외 전 파이프라인 단독 설계 및 구현)",
+    role: "안티스푸핑 모델, Android 평가 앱 및 SDK 단독 개발",
+    contribution: "100% 단독 수행 (개념 공유 외 모델·평가 앱·SDK 설계 및 구현)",
     contributionBadge: "100% 단독",
     stack: [
-      "PyTorch",
       "Keras/TensorFlow",
       "TFLite",
       "INT8 PTQ",
-      "Python"
-    ],
-    highlights: [
-      "6클래스 단일 IR 기준 모델 확보 후 고정 split 기반 12클래스·덴탈 마스크 처리로 확장",
-      "Keras MobileNetV2 INT8 양자화 후 2026-07-23 단일 IR Validation split에서 Float32와 동일 ACER 확인"
-    ],
-    outcomes: [
-      "12클래스 확장 검증셋 ACER 0.41% (NPU INT8, 2026-10-14)\n과거 6클래스 단일 IR Keras 모델은 Validation ACER 0.05% (2026-07-23)"
-    ],
-    evidence: [
-      "Career-Hub Evidence: UBio-Vision (In-House Anti-Spoofing Deep Learning Model)",
-      "GitHub access-liveness-model (Python 학습 및 양자화 파이프라인 코드)"
-    ],
-    confidence: "git",
-    background:
-      "얼굴인식 출입통제기에서 인쇄물, 스마트폰 화면 재생, 3D 실리콘 마스크 등 다양한 위조 얼굴 공격 방어 목적\n외부 상용 SDK 의존 없이 자체 딥러닝 모델을 구축해야 했으며, 최종 배포처가 연산 자원이 극도로 제한된 임베디드 NPU(NXP i.MX 8M Plus) 환경이라는 하드웨어 제약 존재",
-    problem:
-      "정확도 손실을 최소화하며 모델을 INT8로 양자화해 임베디드 NPU에 배포할 수 있는 형태로 만들어야 하는 과제 존재",
-    actions: [
-      "과거 6클래스 데이터셋(Train 12,000)과 Subject Group K-Fold 실험 후, 현재 12클래스 단일 IR 고정 split 및 인물·페어 누수 검사로 전환",
-      "MobileNetV2 기반 양자화 친화적 구조 개조 및 Keras TFLite INT8 PTQ 파이프라인 수립",
-      "NPU BPCER 폭등 현상의 원인을 역추적하여 평가 스크립트 정규화 버그 규명"
-    ],
-    result:
-      "6클래스 단일 IR Keras/MobileNetV2에서 Validation ACER 0.05%(2026-07-23) 기록\n현재 12클래스는 live·덴탈 2종 통과 정책 기준 확장 검증셋(5,375장)에서 ACER 0.41%(NPU INT8, Float32 0.40%) 기록, 인쇄물 재현율은 이전 split 대비 73.68% → 92.32% (2026-10-14)",
-    metrics: [
-      {
-        label: "12클래스 검증 ACER",
-        value: "0.41%",
-        description: "2026-10-14, 확장 검증셋 5,375장 NPU INT8"
-      },
-      {
-        label: "단일 IR ACER",
-        value: "0.05%",
-        description: "2026-07-23, 6클래스 단일 IR Validation (현재 12클래스와 구분)"
-      },
-      {
-        label: "인쇄물 재현율",
-        value: "92.32%",
-        description: "2026-10-14, 이전 split 73.68% 대비"
-      }
-    ],
-    pipelineSteps: [
-      {
-        step: "01",
-        title: "Dataset & Leakage Prevention",
-        desc: "과거 6클래스 Group K-Fold 실험에서 현재 12클래스 단일 IR 고정 split·인물/페어 누수 검사로 전환"
-      },
-      {
-        step: "02",
-        title: "Model Architecture & Tuning",
-        desc: "MobileNetV2 단일 IR 모델과 학습용 보조 head 구성, Conv1 sum 가중치 전이로 활성화 스케일 보존"
-      },
-      {
-        step: "03",
-        title: "INT8 PTQ & NPU Export",
-        desc: "학습용 보조 head 제거 후 TFLite INT8 배포\n과거 07-23 단일 IR 검증 split의 ACER 동등성을 별도 기록"
-      }
-    ],
-    repositories: [
-      {
-        name: "access-liveness-model",
-        role: "딥러닝 모델 학습, 데이터셋 설계, INT8 양자화 및 NPU 배포 파이프라인 (Python)",
-        disclosure: "전체 공개 (코드 전체 및 수치 지표 공개)"
-      }
-    ],
-    features: [
-      {
-        title: "자체 안티스푸핑 모델의 INT8 양자화 및 NPU 배포",
-        description:
-          "임베디드 NPU 하드웨어 구동을 위해 32비트 부동소수점 모델을 8비트 정수형으로 양자화(Post-Training Quantization)",
-        challenge:
-          "초기 PyTorch ai_edge_quantizer 경로의 Float32 덮어쓰기 오류를 바로잡자 실제 INT8 ACER 50% 확인",
-        solution:
-          "초기 PyTorch/MobileNetV3에서 Hardswish를 ReLU로 교체하고 SE 블록을 비활성화하는 구조 개조 실험 수행\nKeras/MobileNetV2 기반 TFLite INT8 및 NPU-friendly export 경로로 전환",
-        outcome:
-          "2026-07-23 6클래스 단일 IR Validation split에서 Float32·INT8·NPU-friendly 모두 ACER 0.05% 기록\n다중 클래스 정확도나 모든 모델의 양자화 성능 동등성을 뜻하지 않음\n별도로 진행한 2026-08-14 Sony MCT 실험은 Validation ACER 12.32%로 배포 목표 미달"
-      },
-      {
-        title: "NPU 평가 스크립트 정규화 버그 규명",
-        description:
-          "NPU-friendly 모델 평가에서 나타난 비정상 지표의 근본 원인(Root Cause) 추적 및 해결",
-        challenge:
-          "NPU-friendly 모델 평가 시 정상 얼굴을 공격으로 오인하는 BPCER이 30~60%로 폭등",
-        solution:
-          "지표 폭등 원인이 모델 결함이 아닌 평가 스크립트 입력 정규화 범위 불일치임을 역추적해 수식 보정",
-        outcome:
-          "입력 정규화를 보정해 유효한 평가를 복원\n일부 과거 fold의 Float32 근접 결과를 전체 모델의 동등 성능으로 일반화하지 않음"
-      },
-      {
-        title: "인물·페어 누수 검사와 IR 1채널 가중치 전이 최적화",
-        description:
-          "데이터셋 구축 시 인물 데이터 누수를 방지하고 단일 IR 센서 입력에 최적화된 합성곱 가중치 변환 설계",
-        challenge:
-          "동일 인물의 프레임이 Train과 Val/Test에 섞여 들어갈 경우 지표가 과도하게 낙관적으로 왜곡(Data Leakage)되고, 1채널 IR 이미지 주입 시 기존 3채널 사전학습 모델의 Conv1 활성화 스케일이 왜곡되는 문제 발생",
-        solution:
-          "과거 Subject Group K-Fold 실험 후 현재는 고정 split의 인물·페어 누수를 검사\nIR Conv1 가중치 전이를 'mean'에서 'sum'으로 변경하여 초기 활성화 스케일 왜곡 방지",
-        outcome:
-          "인물 누수를 차단한 기존 6클래스 검증에서 단일 IR Validation ACER 0.05% 달성 (현재 12클래스 파이프라인과 구분 관리)"
-      },
-      {
-        title: "자체 얼굴 검출기 학습 (진행 중)",
-        description:
-          "상용 SDK 얼굴 검출기 의존을 줄이기 위한 YuNet-N 검출기 학습과 INT8 변환",
-        challenge:
-          "안티스푸핑 입력 crop을 만드는 얼굴 검출 단계가 상용 SDK에 의존하는 구조",
-        solution:
-          "YuNet-N 검출기를 학습해 Full INT8 TFLite로 변환",
-        outcome:
-          "고정 검증셋(6,173프레임) F1 99.75%(정밀도 99.82%·재현율 99.68%) 기록\n근거리 위치 오차와 오검출·장시간 구동 채택 검증이 남아 있어 제품 기본 검출기는 아직 상용 SDK"
-      }
-    ],
-    learning:
-      "데이터 누수를 차단하자 가려져 있던 결함을 확인할 수 있었음\n좋은 수치보다 평가 조건을 재현 가능하게 만드는 것이 우선임을 확인",
-    publicDisclosure:
-      "공식 프로젝트명 UBio-Vision의 Python 학습 파이프라인(access-liveness-model)은 완전 공개"
-  },
-  {
-    id: "vision-sdk",
-    name: "UBio-Vision SDK",
-    summary:
-      "UBio-Vision 모델을 NXP i.MX 8M Plus NPU 실기기에서 검증하는 RGB/IR 듀얼 카메라 평가 앱을 구축하고, 추론·세션 판정을 재사용 가능한 Android SDK/AAR로 분리해 제품 앱에 연동한 On-Device AI 프로젝트",
-    period: "2026.06 - 현재",
-    type: "On-Device AI",
-    role: "Android 실시간 추론 평가 앱·Vision SDK 설계 및 NPU 실기기 검증 1인 단독 개발",
-    contribution: "100% 단독 수행 (개념 공유 외 전 파이프라인 단독 설계 및 구현)",
-    contributionBadge: "100% 단독",
-    stack: [
       "NXP i.MX 8M Plus NPU",
+      "Android SDK",
       "NNAPI",
-      "TFLite",
+      "PyTorch",
+      "Python",
       "Java",
       "CameraX",
-      "Android SDK",
       "JUnit4"
     ],
     highlights: [
+      "6클래스 단일 IR 기준 모델 확보 후 고정 split 기반 12클래스·덴탈 마스크 처리로 확장",
+      "Keras MobileNetV2 INT8 양자화 후 2026-07-23 단일 IR Validation split에서 Float32와 동일 ACER 확인",
       "기존 6클래스 고정 IR 모델을 NXP i.MX 8M Plus NPU(NNAPI)에서 invoke P50 10–11ms로 구동하고, 별도의 RGB/IR 듀얼 카메라 추론 파이프라인 구축",
       "추론을 Vision SDK/AAR로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개에서 확장), 내부 Maven 0.2.1@aar 배포 및 제품 앱 기능 브랜치 연동 확인"
     ],
     outcomes: [
+      "12클래스 확장 검증셋 ACER 0.41% (NPU INT8, 2026-10-14)\n과거 6클래스 단일 IR Keras 모델은 Validation ACER 0.05% (2026-07-23)",
       "과거 6클래스 고정 IR NPU invoke P50 10–11ms와 2026-07-31 앱 End-to-End P50 47–49ms 검증 (최신 SDK 성능과 별개)"
     ],
     evidence: [
+      "Career-Hub Evidence: UBio-Vision (In-House Anti-Spoofing Deep Learning Model)",
+      "GitHub access-liveness-model (Python 학습 및 양자화 파이프라인 코드)",
       "Career-Hub android-anti-spoofing-lab Evidence: Vision SDK Nexus 0.2.1@aar (2026-11-23), NPro 기본 동작 사용자 확인 (2026-11-24), 2026-11-20 테스트 기록 (220개 JVM 테스트), YuNet 검출 지연·일본 현장 테스트 빌드 (2026-12-03 반영)",
       "실기기 NXP i.MX 8M Plus NPU 회귀 테스트 로그 (2026-07-28)"
     ],
     confidence: "git",
     background:
-      "자체 학습한 UBio-Vision 모델을 출입통제 단말(NXP i.MX 8M Plus)의 NPU에서 실시간 RGB/IR 카메라 입력으로 검증하고, 제품 앱이 재사용할 수 있는 형태로 제공해야 했음",
+      "출입통제 단말에서 인쇄물과 화면 재생 등 위조 얼굴을 가려낼 자체 모델이 필요했음\n데이터셋 설계부터 NXP i.MX 8M Plus NPU 검증과 제품 앱 연동까지 연결",
     problem:
-      "모델 invoke와 앱 End-to-End 지연을 구분해 측정 신뢰성을 확보하고, 검증 앱의 프레임별 진단과 제품의 최종 인증 판정을 구분해야 하는 과제 존재",
+      "정확도 손실을 최소화하며 모델을 INT8로 양자화하고, 제한된 단말 자원에서 재사용 가능한 Android 추론 흐름을 구성해야 했음\n모델 호출과 앱 전체 지연, 평가 앱의 프레임별 진단과 제품의 세션 판정을 구분",
     actions: [
+      "과거 6클래스 데이터셋(Train 12,000)과 Subject Group K-Fold 실험 후, 현재 12클래스 단일 IR 고정 split 및 인물·페어 누수 검사로 전환",
+      "MobileNetV2 기반 양자화 친화적 구조 개조 및 Keras TFLite INT8 PTQ 파이프라인 수립",
+      "NPU BPCER 폭등 현상의 원인을 역추적하여 평가 스크립트 정규화 버그 규명",
       "Android 타깃 보드에서 RGB/IR 150ms 타임스탬프 허용 오차 기반 프레임 페어링 및 3-Executor 스레드 격리",
       "초기 17개 JVM 테스트로 확률 경계값·BMP 바이트 정합성을 검증하고, Vision SDK의 전처리·세션 판정과 앱 회귀 테스트로 범위 확장",
       "모델 로딩·전처리·NNAPI 추론·IR 400ms 안정화·3프레임 평균 판정을 재사용 가능한 Vision SDK/AAR로 분리",
       "NNAPI 캐싱 장애 원인을 분석해 캐시를 비활성화하고 CPU 조용한 폴백 차단"
     ],
     result:
-      "과거 6클래스 고정 IR 모델 NPU invoke P50 10–11ms, 2026-07-31 앱 End-to-End P50 47–49ms 기록 (최신 SDK 성능과 별개)\nVision SDK는 내부 Maven(0.2.1@aar)으로 배포되어 2026-11-20 기록상 모듈 전체 220개 JVM 테스트를 통과했고, 제품 앱 기능 브랜치에서 실기기 기본 동작 확인(2026-11-24) 후 세부 검증 진행 중\n자체 기획한 WebRTC PoC에서 평가 앱·시그널링 서버·KMP Desktop 운영자 앱을 연결해 사내망 양방향 영상·음성 통화를 실기기로 확인 (2026.07~12)",
-    metrics: [
-      {
-        label: "6클래스 NPU 모델 invoke",
-        value: "P50 10–11ms",
-        description: "과거 6클래스 고정 IR 모델, NXP NPU(NNAPI)\n최신 SDK 측정 아님"
-      },
-      {
-        label: "모듈 전체 JVM 테스트",
-        value: "220개",
-        description: "2026-11-20 회사 기록, 0.2.1 빌드 기준"
-      },
-      {
-        label: "얼굴인증 NPU 위임",
-        value: "31/31",
-        description: "평가 앱 테스트, mobilenet_emore_npu_int8.tflite\nCPU 폴백 없음"
-      },
-      {
-        label: "동일인 유사도",
-        value: "~90%",
-        description: "실기기 관찰 평균(최대 93%)\nFAR/FRR·인증 임계값 아님"
-      },
-      {
-        label: "얼굴인증 모델 크기",
-        value: "3.66 MB",
-        description: "Full INT8, 500장 실얼굴 PTQ 캘리브레이션"
-      }
-    ],
-    pipelineSteps: [
-      {
-        step: "01",
-        title: "Real-time Dual Stream Pipeline",
-        desc: "Android 타깃 단말에서 RGB/IR 150ms 프레임 페어링 및 3-Executor 스레드 분리(카메라/검출/추론)"
-      },
-      {
-        step: "02",
-        title: "NPU Verification",
-        desc: "NNAPI 캐싱 비활성화와 CPU 조용한 폴백 차단으로 NPU 실행 경로를 그대로 검증"
-      },
-      {
-        step: "03",
-        title: "Vision SDK & Regression Tests",
-        desc: "추론·세션 판정을 SDK/AAR(내부 Maven 0.2.1@aar)로 분리\n2026-11-20 기록상 모듈 전체 220개 JVM 테스트 통과\n제품 앱 기능 브랜치 기본 동작 확인"
-      }
-    ],
+      "12클래스 확장 검증셋(5,375장)의 NPU INT8 ACER 0.41%(Float32 0.40%, 2026-10-14)를 기록하고 Vision SDK 0.2.1을 내부 배포\n첫 제품 앱 기능 브랜치에서 기본 동작을 확인했고, 두 번째 사내 단말 앱에서 화면 재생 공격의 세션 판정을 실기기로 확인\n첫 제품 앱의 세부 검증과 main 병합은 진행 중",
+    metrics: [visionModelAcer, visionSdkTests],
+    caseStudies: [visionModelCaseStudy, visionSdkCaseStudy],
     repositories: [
+      {
+        name: "access-liveness-model",
+        role: "딥러닝 모델 학습, 데이터셋 설계, INT8 양자화 및 NPU 배포 파이프라인 (Python)",
+        disclosure: "전체 공개 (코드 전체 및 수치 지표 공개)"
+      },
       {
         name: "android-anti-spoofing-lab",
         role: "Android 듀얼 카메라 평가 앱, Vision SDK/AAR 및 추론·세션·앱 회귀 테스트 (Java)",
         disclosure: "마스킹 후 부분 공개 (단말 상용 SDK/기존 코드 마스킹, 본인 구현부 발췌)"
       }
     ],
-    features: [
-      {
-        title: "Android 실시간 RGB/IR 듀얼 카메라 추론 파이프라인 및 스레드 격리",
-        description:
-          "하드웨어 단말에서 실시간으로 유입되는 RGB 및 IR 카메라 스트림을 동기화하고 온디바이스 NPU 추론을 수행하는 Android 애플리케이션 구현",
-        challenge:
-          "초당 30프레임의 듀얼 카메라 콜백에서 YUV→Bitmap 변환과 NNAPI 추론이 메인/카메라 스레드를 점유하여 프레임 드랍 및 UI 프리징 발생",
-        solution:
-          "카메라 수신, 전처리/디텍션, NPU 추론을 3개의 Single-thread Executor로 분리하고, 150ms 타임스탬프 허용 오차(MAX_PAIR_DELTA_NS) 기반 프레임 페어링 큐 설계",
-        outcome:
-          "부하 발생 시 프레임을 의도적으로 드롭해 카메라 콜백과 추론 큐 적체를 차단하고, RGB/IR 페어링과 NPU 추론 분리 완료 (기존 6클래스 고정 IR 모델 invoke P50 10–11ms 달성)"
-      },
-      {
-        title: "재사용 가능한 Vision SDK/AAR와 제품 세션 계약",
-        description:
-          "호스트 카메라·검출·캘리브레이션과 모델 로딩·전처리·추론·판정 책임 분리",
-        challenge:
-          "검증 앱의 프레임별 진단과 제품의 최종 인증 판정을 구분하고, 호스트마다 다른 전처리 가정을 줄여야 하는 과제 존재",
-        solution:
-          "VisionEngine.create·inferSession으로 SDK 진입점을 구성하고, 제품 세션은 IR 조명 요청 후 안정화 프레임과 3프레임 평균을 거쳐 LIVE/SPOOF/ERROR 결과 반환",
-        outcome:
-          "내부 Maven(0.2.1@aar) 배포 및 제품 앱 기능 브랜치 실기기 기본 동작 확인(2026-11-24)\n사내 두 번째 단말 앱에도 연동해 화면 재생 공격에 대한 세션 판정을 실기기로 확인(2026-12-08)\n첫 제품 앱의 세부 체크리스트와 main 병합은 진행 중"
-      },
-      {
-        title: "NNAPI 캐싱 실패 원인 분석과 CPU 폴백 차단",
-        description:
-          "하드웨어 가속기(NPU) 런타임 드라이버 장애의 근본 원인(Root Cause) 추적 및 해결",
-        challenge:
-          "타깃 보드 NPU 드라이버에서 NNAPI 컴파일 캐싱 활성화 시 런타임 실패(ANEURALNETWORKS_OP_FAILED) 발생",
-        solution:
-          "VSI NPU 드라이버의 캐싱 오류 확인 후 캐시 비활성화 및 CPU 조용한 폴백(Silent fallback) 차단",
-        outcome:
-          "NPU 준비 실패를 숨기지 않는 검증 경로 확보"
-      },
-      {
-        title: "AI 활용 경계값 회귀 테스트와 Vision SDK 분리",
-        description:
-          "실제 하드웨어의 미세 확률 변동과 바이너리 파일 입출력의 정합성을 검증하는 단위 테스트 스위트 구축",
-        challenge:
-          "화면 표시 라이브니스 확률의 실시간 변동으로 육안 검증이 불가능한 경계값(Threshold) 판정과 커스텀 24-bit BMP 바이트 패딩 에러를 수동 테스트로 검출하기 어려운 한계 존재",
-        solution:
-          "초기에는 AI를 활용해 100회 캡처 스케줄, LIVE 79.9% Rejected vs 80.0% Allowed 판정 경계, 24-bit BMP 헤더·4바이트 row padding·바이트 오더를 검증하는 17개 JVM 테스트 구축\n이후 SDK 전처리·세션 상태와 앱 테스트로 확장",
-        outcome:
-          "초기 17개 테스트 이후 SDK·앱으로 범위 확장\n2026-11-20 회사 기록상 0.2.1 빌드 기준 모듈 전체 220개 JVM 테스트 통과 (10-25 app 115개·vision 61개)"
-      },
-      {
-        title: "얼굴 검출 지연 원인 규명과 네이티브 전처리",
-        description:
-          "YuNet INT8/NNAPI 얼굴 검출의 단말 지연을 구간별로 분석하고 전·후처리 경로 최적화",
-        challenge:
-          "검출 지연이 NPU 폴백처럼 보였지만 실제 원인을 확인해야 하는 과제 존재",
-        solution:
-          "지연 원인이 NPU 폴백이 아니라 Java 전·후처리임을 규명하고 양자화 LUT·활성 영역 letterbox 패킹·버퍼 일괄 처리와 JNI/C++ 단일 패스 전처리 적용",
-        outcome:
-          "검출 지연 약 55–60ms에서 11.4–12.1ms로 단축 (83/83 노드 NNAPI 단일 파티션, 2026-11-24 실기기)\n자체 검출기 채택 검증은 진행 중"
-      },
-      {
-        title: "일본 현장 테스트용 배포 빌드",
-        description:
-          "현장 테스트 단말에서 공격 샘플을 수집하고 앱을 교체할 수 있도록 구성한 배포 빌드",
-        challenge:
-          "개발용 보정·테스트 메뉴를 숨긴 채 현장에서 대용량 샘플을 내보내고 앱을 업데이트해야 하는 과제 존재",
-        solution:
-          "숨김 보정·테스트 메뉴 잠금, 공격 샘플 수집 게이트, 세션별 USB zip 내보내기, 저장 공간 90% 한도, 제품 앱과 같은 순서로 동작하는 USB 앱 업데이터 구현",
-        outcome:
-          "1,969샘플(1.34GB)을 16분 49초에 내보내 비압축 32분 대비 약 절반으로 단축\n실기기 양방향 업데이트 검증 후 현장 테스트용으로 전달 (2026-12)"
-      },
-      {
-        title: "평가 앱 온디바이스 1:N 얼굴인증 테스트",
-        description:
-          "안티스푸핑 검증 앱에서 1:N 매칭 파이프라인을 구현해 본 실험 기능",
-        challenge:
-          "기존 MobileFaceNet의 PReLU가 NPU에서 연산이 분해되고, 비얼굴 캘리브레이션으로 특징이 붕괴하는 제약 존재",
-        solution:
-          "ReLU MobileNet 백본으로 전환하고 ArcFace Emore 가중치를 NPU 제약에 맞춰 재구성\n500장 실얼굴 INT8 PTQ와 평가 앱의 5-point 정렬·Room 1:N 검색을 연결",
-        outcome:
-          "평가 앱에서 실기기 NPU 구동 확인\n제품 인증이 아닌 테스트 범위"
-      }
-    ],
     learning:
-      "NPU의 조용한 CPU 폴백을 차단하자 가려져 있던 결함을 확인할 수 있었음\n모델 invoke와 앱 End-to-End 지연을 구분해 측정해야 실행 경로를 재현 가능하게 검증할 수 있음을 확인",
+      "누수 검사로 평가 조건을 재현하고, CPU 폴백을 차단해 NPU 실행 경로를 검증\n모델 호출 지연과 앱 전체 지연을 구분해 배포 단계의 병목을 확인",
     publicDisclosure:
-      "Android 검증 앱(android-anti-spoofing-lab)은 상용 SDK 및 단말 의존 코드 마스킹 후 본인 구현부(추론·세션·스레드·회귀 테스트) 중심으로 발췌 공개"
+      "모델 학습 파이프라인은 공개 범위에 포함하며, Android 평가 앱은 상용 SDK와 단말 의존 코드를 마스킹한 구현부 중심으로 발췌 공개"
   }
 ] satisfies Project[]).sort(
   (left, right) => projectRank(left.id) - projectRank(right.id)
