@@ -12,9 +12,11 @@ Next.js App Router 기반의 정적 생성(SSG) 포트폴리오 웹사이트입�
 
 | 프로젝트명 | 도메인 | 기간 | 주요 기술 & 역할 |
 | --- | --- | --- | --- |
+| **UBio-Vision Model** | On-Device AI | `2026.06 - 현재` | 자체 안티스푸핑 모델 설계·학습, INT8 PTQ 양자화 및 NPU 배포 |
+| **UBio-Vision SDK** | On-Device AI | `2026.06 - 현재` | RGB/IR 듀얼 카메라 평가 앱, NXP i.MX 8M Plus NPU 실기기 검증, Android 추론 SDK/AAR |
 | **UBio-N Face Pro** | Android Device | `2025.07 - 현재` | • 일본 고객사 출입통제 플랫폼 연동 프로덕션 단말 앱<br>• AIDL IPC 멀티 프로세스 통신, WPA2-Enterprise(EAP-TLS) 보안, FeliCa 카드 인증 연동과 로컬 DB·메모리 조회, SQLCipher 암호화 DB |
-| **UBio-Vision (안티스푸핑 AI)** | On-Device AI | `2026.06 - 현재` | • 상용 SDK 없는 자체 안티스푸핑 딥러닝 모델 설계 & NXP i.MX 8M Plus NPU 실기기 추론 앱<br>• PyTorch/Keras, INT8 PTQ 양자화, NNAPI 하드웨어 가속, 듀얼 카메라(RGB/IR) 파이프라인 |
 | **Fisher Lotto** | Android Mobile | `2024.12 - 현재` | • 1인 풀스택 안드로이드 앱 & Next.js BFF 백엔드<br>• Jetpack Compose, Clean Architecture 4-멀티모듈, Google Play Billing 정기구독, FCM 푸시 |
+| **PloCare** | Android Mobile | `2026.08 - 현재` | Kotlin/Compose Multiplatform 정수기 필터 케어 앱, Android 앱과 ESP32-C3 펌웨어 간 BLE 센서 설정 |
 | **SmartSet Renewal** | Android Mobile | `2024.07 - 2025.04` | • 원격 수도 검침 단말 제어 차세대 Android 앱 전면 재설계<br>• Clean Architecture, MVI(Orbit), Hilt, Coroutines/Flow, Room DB 캐싱 |
 | **SmartSet** | Android Mobile | `2023.01 - 2025.04` | • 현장 작업자용 NFC 스마트 미터 통신 및 단말 상태 검침 앱<br>• NFC 커스텀 단말 프로토콜 제어, 지자체 A/S 작업 오더 정합성 검증 및 유지보수 |
 
@@ -70,7 +72,7 @@ npm.cmd run dev
 # TypeScript 타입 검증
 npm run lint
 
-# 정적 페이지 10개 빌드 생성 확인
+# 홈과 프로젝트 상세 경로 7개의 정적 빌드 확인
 npm run build
 ```
 

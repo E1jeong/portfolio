@@ -236,8 +236,8 @@ export const projects: Project[] = ([
     metrics: [
       {
         label: "고객사 수용평가 이슈",
-        value: "100% 해결",
-        description: "고객사 검수 이슈 전건 해결 (2인 공동 담당)"
+        value: "전건 해결",
+        description: "2인 공동 담당"
       },
       {
         label: "릴리즈 차수",
@@ -258,15 +258,15 @@ export const projects: Project[] = ([
           "제품 앱 기능 브랜치에서 0.2.1@aar 컴파일·프로바이더 테스트·APK 자산 확인 후 실기기 기본 동작 확인(2026-11-24)\n세부 체크리스트와 main 병합은 진행 중"
       },
       {
-        title: "AIDL IPC 기반 외부 앱 연동 인터페이스 정비",
+        title: "AIDL IPC 기반 외부 앱 연동 설계·구현",
         description:
-          "Android 단말 앱과 외부 앱 사이의 멀티 프로세스 통신(IPC) 경계를 설정하고, 단말 잠금 해제와 이벤트 통지 흐름을 제어하는 통신 계층 개발",
+          "Android 단말 앱과 외부 앱 사이의 프로세스 간 통신 인터페이스 구현",
         challenge:
-          "비동기 다중 프로세스 환경에서 IPC 호출 시의 타이밍 불일치 및 예외 상황 분기 누락으로 인해 단말이 잠금 해제 통지를 누락하거나 일시적으로 IPC 교착 상태에 빠지는 안정성 위험 존재",
+          "외부 앱의 제어 요청과 단말의 이벤트 통지를 양방향으로 연결할 필요가 있었음",
         solution:
-          "AIDL 인터페이스 경계면의 예외 처리를 단말 제어 생명주기와 분리하고, 비동기 호출 시 데이터 전달 정합성을 높이도록 Thread-safe한 상태 처리 큐(Queue)와 재시도 로직 설계 및 이식",
+          "외부 앱과의 최초 AIDL 연동을 담당하고 BindService 구조를 설계·구현",
         outcome:
-          "수용평가(RQA) 단계에서 단말 제어 연동 테스트를 통과하여 외부 프로세스 연동 시의 동작 신뢰성 확보"
+          "제품 앱에 통합하기 전에 외부 앱 역할을 하는 데모 앱을 만들어 양방향 통신을 확인"
       },
       {
         title: "WPA2-Enterprise (EAP-TLS) 사설 RADIUS 환경 인증서 구성",
@@ -308,7 +308,7 @@ export const projects: Project[] = ([
         challenge:
           "카드 리더의 인식 결과를 단말 인증 흐름에 연결하는 작업과, 인증에 사용하는 로컬 카드 데이터를 저장·갱신·조회하는 작업을 함께 구현해야 하는 과제 존재",
         solution:
-          "카드 연동에서는 FeliCa 인식 결과와 인증 처리를 연결하고, 데이터 관리에서는 로컬 DB 저장·갱신과 메모리 조회 처리를 구성해 각 역할에 맞게 구현",
+          "기존 카드 통신 구조 위에서 펌웨어 개발자와 TLV 메시지 형식 및 카드 통신 모드 교환 방식을 공동 설계하고, FeliCa 인증 연동과 로컬 DB·메모리 조회를 구현",
         outcome:
           "카드 입력·인증 연동과 로컬 데이터 저장·조회 기능을 구현하여 고객사 요구 카드 기능을 단말 앱에 통합"
       },
@@ -321,7 +321,7 @@ export const projects: Project[] = ([
         solution:
           "문서 442건(33,365청크)에 dense·keyword 하이브리드 검색, 개정판 중복 제거, 한→일 질의 용어집, 로컬 재순위화 모델을 결합한 RAG MCP 서버 구축 및 팀원과 공유",
         outcome:
-          "160문항 자체 평가셋으로 검색·재순위화를 튜닝해 hit@1 53%에서 70%로 개선 (dev 100문항 기준, 2026-12)"
+          "160문항 자체 평가셋으로 검색·재순위화를 튜닝해 개발용 100문항의 hit@1을 53%에서 70%로 개선\n별도 테스트 47문항에서 첫 검색 결과가 정답인 문항은 20건에서 28건으로 증가 (2026-12)"
       }
     ],
     learning:
@@ -362,7 +362,7 @@ export const projects: Project[] = ([
     ],
     outcomes: [
       "공개 GitHub 코드로 확인 가능한 모바일 클라이언트와 전용 백엔드의 End-to-End 아키텍처 확보",
-      "Google Play Closed Testing(v0.0.7)에서 결제·구독 만료·FCM 흐름 실기기 검증\n결제 영수증 계정 귀속 보완 후 v0.0.8 출시(2026-10)에 이어 판매자 표기와 약관 URL을 반영한 v0.0.9 프로덕션 100% 출시(2026-11)"
+      "Google Play Closed Testing(v0.0.7)에서 결제·구독 만료·FCM 흐름 실기기 검증\n결제 영수증 계정 귀속을 보완한 v0.0.8, 판매자 표기와 약관 URL을 추가한 v0.0.9, QR 파서를 수정한 v0.0.10까지 프로덕션 배포 (최신 배포 2026-11-25)"
     ],
     evidence: [
       "FisherLotto Android GitHub: https://github.com/E1jeong/FisherLotto",
@@ -384,7 +384,7 @@ export const projects: Project[] = ([
       "GitHub Actions를 통한 빌드/배포 자동화 및 Gabia PM2 운영 파이프라인 구축"
     ],
     result:
-      "Android 앱·서버·인증·결제·푸시·CI/CD를 직접 설계하고 Google Play Closed Testing(v0.0.7)에서 결제·구독 만료·FCM 흐름을 실기기로 검증\n결제 영수증 계정 귀속을 보완해 v0.0.8을 프로덕션에 출시(2026-10)한 뒤 판매자 표기와 약관 URL을 반영한 v0.0.9까지 프로덕션 100% 배포 완료(2026-11)\n당첨 번호 자동 수집은 2026-09-19부터 4주 연속 성공",
+      "Android 앱·서버·인증·결제·푸시·CI/CD를 직접 설계하고 Google Play Closed Testing(v0.0.7)에서 결제·구독 만료·FCM 흐름을 실기기로 검증\n결제 영수증 계정 귀속을 보완한 v0.0.8을 출시(2026-10)하고, v0.0.9에서 판매자 표기와 약관 URL을 추가\nQR 파서를 수정한 v0.0.10을 프로덕션에 배포(2026-11-25)\n당첨 번호 자동 수집은 2026-09-19부터 4주 연속 성공",
     metrics: [
       {
         label: "모듈 아키텍처",
@@ -412,7 +412,7 @@ export const projects: Project[] = ([
         solution:
           "Next.js BFF에서 Pub/Sub Webhook과 Play Developer API로 구매 토큰·구독 상태를 검증\n신규 구매에는 이메일의 SHA-256 기반 obfuscatedAccountId를 기록하고, 서버에서 제공자 식별자를 대조한 뒤 영수증을 계정에 귀속",
         outcome:
-          "기존 결제·취소·만료·FCM 흐름은 실기기 검증 완료\n2026-09-19 앱·서버 연동에서 계정 귀속 신규 구매 승인과 다른 이메일의 토큰 재사용 거부(HTTP 400) 확인"
+          "기존 결제·취소·만료·FCM 흐름은 실기기 검증 완료\n2026-09-19 앱·서버 연동에서 계정 귀속 신규 구매 승인과 다른 이메일의 토큰 재사용 거부(HTTP 400) 확인\n2026-12-08 테스트 구독에서 Google Play 실시간 개발자 알림(RTDN)에 따른 유예·보류·복구 시 구독 등급과 FCM 알림 변화를 실기기로 확인"
       },
       {
         title: "순수 Kotlin domain 모듈 기반 Multi-module Clean Architecture & Orbit MVI",
@@ -500,17 +500,18 @@ export const projects: Project[] = ([
     id: "plocare",
     name: "PloCare",
     summary:
-      "물 사용량 추정 기반 정수기 필터 케어 서비스를 Kotlin/Compose Multiplatform으로 구현한 소비자·파트너 4탭 IoT 케어 앱",
+      "소비자·파트너 4탭을 공유하는 Kotlin/Compose Multiplatform 정수기 필터 케어 앱\nAndroid 앱과 ESP32-C3 펌웨어를 연결해 BLE 센서 설정 구현",
     period: "2026.08 - 현재",
     type: "Android Mobile",
-    role: "KMP 앱 설계·구현 및 추론 모델 담당 (현재 앱 UI·도메인 구현 단계)",
-    contribution: "앱·추론 모델 범위 100% (현재 앱 UI·도메인 구현 단계)",
+    role: "앱·센서 펌웨어·추론 모델 담당 (현재 앱·BLE 센서 연동 단계)",
+    contribution: "앱·ESP32-C3 펌웨어의 BLE 설정 규약, 개발 범위 결정 및 실기기 검증 담당",
     contributionBadge: "사이드 프로젝트",
     stack: [
       "Kotlin Multiplatform",
       "Compose Multiplatform",
       "Ktor",
       "Koin",
+      "Kable",
       "Multiplatform Settings",
       "CameraX",
       "ML Kit",
@@ -523,7 +524,7 @@ export const projects: Project[] = ([
       "Galaxy S23 실기기 로그인·지도·화면 전환 확인 및 Kotlin/Wasm 라이브 웹 데모(e1jeong.github.io/plocare/demo/) 배포"
     ],
     outcomes: [
-      "Android·iOS·Desktop·Wasm 웹을 하나의 공유 UI/도메인 코드베이스로 구축\n실시간 BLE·백엔드·모델은 연동 전 단계",
+      "Android·iOS·Desktop·Wasm 웹을 하나의 공유 UI/도메인 코드베이스로 구축\nAndroid 앱과 ESP32-C3 데모 보드 간 BLE 센서 설정을 실기기로 검증",
       "Galaxy S23 실기기 UI·로그인·지도 확인 및 Kotlin/Wasm 웹 데모 배포 확인 (2026-11-21–22)"
     ],
     evidence: [
@@ -533,7 +534,7 @@ export const projects: Project[] = ([
     ],
     confidence: "git",
     background:
-      "정수기 필터의 정량 교체 시점을 안내하고 방문 기사(Partner)의 작업·재고·경로를 통합 관리하기 위해 Android·iOS·Desktop·Wasm 웹을 하나의 공유 코드베이스로 설계한 프로젝트\n실센서 하드웨어, 백엔드 영속성, 추론 모델은 별도 개발·연동 대기 단계",
+      "정수기 필터의 정량 교체 시점을 안내하고 방문 기사(Partner)의 작업·재고·경로를 통합 관리하기 위해 Android·iOS·Desktop·Wasm 웹을 하나의 공유 코드베이스로 설계한 프로젝트",
     problem:
       "소비자와 파트너 두 역할의 4탭 흐름과 로컬 필터 수명 계산 로직을 KMP 공통 계층에서 공유하면서, 카메라·지도·로그인 같은 플랫폼 고유 기능은 브리지로 분리하고 실기기·웹 데모로 선행 검증해야 하는 과제 존재",
     actions: [
@@ -544,7 +545,7 @@ export const projects: Project[] = ([
       "Kotlin/Wasm 브라우저 타깃(webApp) 및 GitHub Actions 웹 데모 배포 파이프라인 구성"
     ],
     result:
-      ":shared:jvmTest와 :desktopApp:compileKotlin 통과 및 Galaxy S23 실기기에서 로그인·지도 마커·Consumer/Partner 화면 전환·설정 위저드 확인\nKotlin/Wasm 라이브 웹 데모(e1jeong.github.io/plocare/demo/) 배포 완료\n실시간 BLE/센서 텔레메트리·백엔드 영속성·추론 모델 배포는 연동 전 진행 중",
+      ":shared:jvmTest와 :desktopApp:compileKotlin 통과 및 Galaxy S23 실기기에서 로그인·지도 마커·Consumer/Partner 화면 전환·설정 위저드 확인\nKotlin/Wasm 라이브 웹 데모(e1jeong.github.io/plocare/demo/) 배포 완료\nGalaxy S23과 ESP32-C3 데모 보드에서 BLE 센서 설정을 검증 (2026-12-05~08)\n센서 사용량 텔레메트리·백엔드 영속성·추론 모델 배포는 연동 전 단계",
     metrics: [
       {
         label: "공유 KMP 셸",
@@ -591,7 +592,7 @@ export const projects: Project[] = ([
         solution:
           "Android에서는 CameraX + ML Kit 인라인 바코드/QR 스캐너, Google Credential Manager, Kakao Map SDK v2를 연결하고, 비지원 타깃에는 대체 UI와 안내 화면을 제공하도록 플랫폼 경계 설계",
         outcome:
-          "Galaxy S23에서 Google 로그인·Kakao Map 마커·설정 위저드 UI 확인\n실제 QR 디코딩과 BLE 프로비저닝·백엔드 연동은 후속 검증 진행 중"
+          "Galaxy S23에서 Google 로그인과 Kakao Map 마커를 확인\nESP32-C3 데모 보드로 QR 스캔과 Kable 기반 BLE 설정을 확인하고, 잘못된 Wi-Fi 비밀번호 입력 후 같은 위저드에서 재설정 검증"
       },
       {
         title: "Kotlin/Wasm 라이브 웹 데모 및 GitHub Pages 배포 파이프라인",
@@ -608,7 +609,7 @@ export const projects: Project[] = ([
     learning:
       "플랫폼 브리지와 fixture 기반 도메인 계층을 먼저 분리해 두면 하드웨어·백엔드 연동 전에도 멀티플랫폼 UI와 핵심 흐름을 실기기·웹 데모로 선행 검증할 수 있음을 확인",
     publicDisclosure:
-      "GitHub 공개 저장소(https://github.com/E1jeong/plocare)와 라이브 웹 데모(https://e1jeong.github.io/plocare/demo/)를 공개할 수 있습니다\n아키텍처 다이어그램과 스크린샷, 미구현 BLE·백엔드·모델 동작은 공개 범위에서 제외합니다"
+      "GitHub 공개 저장소(https://github.com/E1jeong/plocare)와 라이브 웹 데모(https://e1jeong.github.io/plocare/demo/)를 공개할 수 있습니다\nAndroid 실기기에서 확인한 BLE 센서 설정 범위를 공개할 수 있습니다"
   },
   {
     id: "renew-smartset",
@@ -984,7 +985,7 @@ export const projects: Project[] = ([
       "NNAPI 캐싱 장애 원인을 분석해 캐시를 비활성화하고 CPU 조용한 폴백 차단"
     ],
     result:
-      "과거 6클래스 고정 IR 모델 NPU invoke P50 10–11ms, 2026-07-31 앱 End-to-End P50 47–49ms 기록 (최신 SDK 성능과 별개)\nVision SDK는 내부 Maven(0.2.1@aar)으로 배포되어 2026-11-20 기록상 모듈 전체 220개 JVM 테스트를 통과했고, 제품 앱 기능 브랜치에서 실기기 기본 동작 확인(2026-11-24) 후 세부 검증 진행 중",
+      "과거 6클래스 고정 IR 모델 NPU invoke P50 10–11ms, 2026-07-31 앱 End-to-End P50 47–49ms 기록 (최신 SDK 성능과 별개)\nVision SDK는 내부 Maven(0.2.1@aar)으로 배포되어 2026-11-20 기록상 모듈 전체 220개 JVM 테스트를 통과했고, 제품 앱 기능 브랜치에서 실기기 기본 동작 확인(2026-11-24) 후 세부 검증 진행 중\n자체 기획한 WebRTC PoC에서 평가 앱·시그널링 서버·KMP Desktop 운영자 앱을 연결해 사내망 양방향 영상·음성 통화를 실기기로 확인 (2026.07~12)",
     metrics: [
       {
         label: "6클래스 NPU 모델 invoke",
@@ -1057,7 +1058,7 @@ export const projects: Project[] = ([
         solution:
           "VisionEngine.create·inferSession으로 SDK 진입점을 구성하고, 제품 세션은 IR 조명 요청 후 안정화 프레임과 3프레임 평균을 거쳐 LIVE/SPOOF/ERROR 결과 반환",
         outcome:
-          "내부 Maven(0.2.1@aar) 배포 및 제품 앱 기능 브랜치 실기기 기본 동작 확인(2026-11-24)\n제품 세부 체크리스트와 main 병합은 진행 중"
+          "내부 Maven(0.2.1@aar) 배포 및 제품 앱 기능 브랜치 실기기 기본 동작 확인(2026-11-24)\n사내 두 번째 단말 앱에도 연동해 화면 재생 공격에 대한 세션 판정을 실기기로 확인(2026-12-08)\n첫 제품 앱의 세부 체크리스트와 main 병합은 진행 중"
       },
       {
         title: "NNAPI 캐싱 실패 원인 분석과 CPU 폴백 차단",
@@ -1134,7 +1135,8 @@ export const experiences: Experience[] = [
       "UBio-Vision: 자체 안티스푸핑 모델과 NPU 추론 구현\n12클래스 확장 검증셋 ACER 0.41%(NPU INT8, 2026-10-14), 과거 6클래스 단일 IR Validation 0.05%(07-23) 기록",
       "UBio-N Face Pro: 일본 고객사향 단말 앱의 AIDL IPC, EAP-TLS 인증서 구성, JSON 파싱 방어, DB 암호화 전담 및 6차 릴리즈 납품 검수 통과",
       "Vision SDK/AAR(내부 Maven 0.2.1@aar)로 추론·세션 판정을 분리하고 회귀 테스트 확장 (2026-11-20 회사 기록: 220개 JVM 테스트 통과)\n제품 앱 기능 브랜치에 연동해 실기기 기본 동작 확인",
-      "기술 세미나 발표: 안티스푸핑 AI 모델·SDK 기술 소개(일본 고객사, 2026.11), 업무 자동화 도구 활용(기술연구소, 2026.05)"
+      "기술 세미나 발표: 안티스푸핑 AI 모델·SDK 기술 소개(일본 고객사, 2026.11), 업무 자동화 도구 활용(기술연구소, 2026.05)",
+      "AI 도구 활용·사양 기반 개발(SDD)·위키 운영 방식을 정리한 22장 자료를 작성해 경영진에 제출 (2026.12)"
     ]
   },
   {
