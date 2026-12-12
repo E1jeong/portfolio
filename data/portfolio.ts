@@ -704,7 +704,7 @@ export const projects: Project[] = ([
       },
       {
         src: "/projects/fisherlotto/02-qr.webp",
-        alt: "어부로또 QR 당첨 확인 결과: 1251회차 당첨번호와 용지의 5게임 대조 결과",
+        alt: "어부로또 QR 당첨 확인 결과: 1253회차 당첨번호와 용지의 5게임 대조 결과",
         caption: "당첨 확인 · 용지 QR 스캔 후 게임별 대조",
         width: 540,
         height: 1048
