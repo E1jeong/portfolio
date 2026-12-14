@@ -199,7 +199,7 @@ export default function Home() {
       </aside>
 
       {/* Right scrollable content */}
-      <main className="content-scroll">
+      <main id="main-content" className="content-scroll" tabIndex={-1}>
         <nav className="mobile-quick-nav" aria-label="모바일 빠른 이동">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
@@ -222,31 +222,36 @@ export default function Home() {
 
         <section id="projects" className="content-section" aria-labelledby="projects-heading">
           <h2 id="projects-heading" className="section-title">Projects</h2>
-          <div className="project-category-tabs" role="tablist" aria-label="프로젝트 카테고리 필터">
+          <div className="project-category-tabs" role="group" aria-label="프로젝트 카테고리 필터">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
-                role="tab"
-                aria-selected={selectedCategory === cat.id}
+                aria-pressed={selectedCategory === cat.id}
+                aria-controls="project-list"
                 className={`category-tab-btn ${selectedCategory === cat.id ? "active" : ""}`}
                 onClick={() => setSelectedCategory(cat.id)}
               >
                 {cat.label}
                 <span className="category-tab-count">
+                  <span className="sr-only">, </span>
                   {getCategoryCount(cat.id)}
+                  <span className="sr-only">개</span>
                 </span>
               </button>
             ))}
           </div>
+          <p className="sr-only" role="status">
+            {`${filteredProjects.length}개 프로젝트 표시 중`}
+          </p>
 
-          <div className="project-list">
+          <div className="project-list" id="project-list">
             {filteredProjects.map((project) => (
-              <Link
+              <article
                 key={project.id}
-                href={`/projects/${project.id}`}
                 id={project.id}
                 className="project-card clickable-card"
+                aria-labelledby={`${project.id}-title`}
               >
                 <header className="project-card-header">
                   <div className="project-meta-top">
@@ -256,7 +261,11 @@ export default function Home() {
                       <span className="contribution-badge">{project.contributionBadge}</span>
                     ) : null}
                   </div>
-                  <h3 className="project-card-title">{project.name}</h3>
+                  <h3 className="project-card-title" id={`${project.id}-title`}>
+                    <Link href={`/projects/${project.id}`} className="project-card-link">
+                      {project.name}
+                    </Link>
+                  </h3>
                   <p className="project-card-summary">{project.summary}</p>
                 </header>
 
@@ -279,12 +288,12 @@ export default function Home() {
                   ))}
                 </div>
 
-                <footer className="project-card-footer">
+                <footer className="project-card-footer" aria-hidden="true">
                   <span className="project-detail-link">
                     View Detail <span className="detail-arrow">↗</span>
                   </span>
                 </footer>
-              </Link>
+              </article>
             ))}
           </div>
         </section>

@@ -29,7 +29,7 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found"
+      title: "프로젝트를 찾을 수 없습니다"
     };
   }
 
@@ -150,7 +150,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   const heroLinks = project.heroLinks ?? caseStudies;
 
   return (
-    <main className="detail-page">
+    <main id="main-content" className="detail-page" tabIndex={-1}>
       <div className="detail-container">
         <div className="detail-top-nav">
           <Link href="/#projects" className="detail-back-link">
