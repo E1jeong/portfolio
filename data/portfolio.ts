@@ -90,7 +90,7 @@ export const profile = {
   metaDescription:
     "온디바이스 AI 모델 개발·NPU 배포와 Android 애플리케이션 아키텍처 기반 개발 포트폴리오",
   ogDescription:
-    "온디바이스 AI 모델을 직접 개발·양자화해 임베디드 NPU에 배포하고 Android 추론 SDK와 클라이언트 아키텍처를 구축하는 엔지니어링 포트폴리오",
+    "온디바이스 AI 모델을 개발·양자화해 임베디드 NPU에 배포하고 Android 추론 SDK와 클라이언트 아키텍처를 구축하는 엔지니어링 포트폴리오",
   summary:
     "출입통제 단말기용 안티스푸핑 모델 학습·INT8 양자화·NPU 배포부터\nAndroid 추론 SDK와 앱 아키텍처까지 구현하는 개발자",
   workflowTitle: "How I Work",
@@ -142,7 +142,6 @@ export const skillGroups = [
       "Kotlin Multiplatform",
       "Compose Multiplatform",
       "Android SDK",
-      "WorkManager",
       "CameraX"
     ]
   },
@@ -339,7 +338,7 @@ const visionSdkCaseStudy = {
       description:
         "하드웨어 단말에서 실시간으로 유입되는 RGB 및 IR 카메라 스트림을 동기화하고 온디바이스 NPU 추론을 수행하는 Android 애플리케이션 구현",
       challenge:
-        "초당 30프레임의 듀얼 카메라 콜백에서 YUV→Bitmap 변환과 NNAPI 추론이 메인/카메라 스레드를 점유하여 프레임 드랍 및 UI 프리징 발생",
+        "듀얼 카메라 콜백에서 YUV→Bitmap 변환과 NNAPI 추론을 함께 처리하면 카메라 콜백이 막히고 프레임이 적체될 수 있는 구조",
       solution:
         "카메라 수신, 전처리/디텍션, NPU 추론을 3개의 Single-thread Executor로 분리하고, 150ms 타임스탬프 허용 오차(MAX_PAIR_DELTA_NS) 기반 프레임 페어링 큐 설계",
       outcome:
@@ -428,8 +427,8 @@ export const projects: Project[] = ([
       "일본 고객사 출입통제 플랫폼 요구사항을 Android 단말 앱에 통합한 프로덕션 앱 프로젝트",
     period: "2025.07 - 현재",
     type: "Android Device",
-    role: "Android 단말 앱 인증 확장, AIDL IPC 연동, DB 보안, 안정성 개선 전담",
-    contribution: "2인 개발 중 카메라/얼굴 알고리즘 외 전 기능 전담 (~50%)",
+    role: "Android 단말 앱 인증 확장, AIDL IPC 연동, DB 보안, JSON 파싱 안정화 (2인 공동 담당)",
+    contribution: "2인 개발 중 카메라/얼굴 알고리즘 외 주요 기능 분담 (~50%)",
     contributionBadge: "~50% · 2인 개발",
     stack: [
       "Java",
@@ -437,7 +436,6 @@ export const projects: Project[] = ([
       "SQLCipher",
       "EAP-TLS",
       "NFC",
-      "C/C++ JNI",
       "Room",
       "QR",
       "MediaPipe Tasks Vision"
@@ -510,7 +508,7 @@ export const projects: Project[] = ([
         description:
           "기업용 출입문 Wi-Fi 환경에서 EAP-TLS 인증서 가져오기와 연결 설정을 처리하는 네트워크 구성 작업",
         challenge:
-          "사설 RADIUS 서버가 구축된 특수 고객망 환경에서 CA 인증서가 설치되지 않았음에도 Wi-Fi 접속이 비정상적으로 성공하거나, CA 인증서만 단독 임포트 시 기존 클라이언트 키쌍(Keypair)과의 불일치로 인한 시스템 에러 발생",
+          "사설 RADIUS 서버를 쓰는 고객망마다 CA 인증서와 클라이언트 키쌍(Keypair) 구성 조건이 달라, 인증서 가져오기 단계에서 구성 조합을 확인해야 하는 과제 존재",
         solution:
           "인증서 가져오기 단계에서 CA와 클라이언트 키 구성 조건을 확인하고, Android KeyStore 및 WifiEnterpriseConfig 연동 과정의 예외 처리 보강",
         outcome:
@@ -519,9 +517,9 @@ export const projects: Project[] = ([
       {
         title: "단말 관리 플랫폼 Config JSON 파싱 예외 복구 및 런타임 안정성 개선",
         description:
-          "원격 클라우드 서버로부터 단말 설정값(Configs)을 동기화할 때, 비표준 형식 또는 이상 데이터 유입에 대해 단말 구동 프로세스가 비정상 종료(Crash)되지 않도록 방어하는 유효성 검증 계층 설계",
+          "원격 클라우드 서버로부터 단말 설정값(Configs)을 동기화할 때, 비표준 형식 또는 범위 초과 데이터가 들어와도 설정 파싱이 실패하지 않도록 하는 유효성 검증 계층 설계",
         challenge:
-          "서버가 보낸 특정 설정 필드가 표준 32비트 int 범위를 넘을 경우 JSON 파싱 중 예외가 발생해 단말 앱이 종료되는 문제 발생",
+          "서버가 보낸 특정 설정 필드가 32비트 int 범위를 넘으면 JSON 파싱 예외가 발생하던 RQA 보고 이슈",
         solution:
           "파서 단에 정수형 초과 데이터 유입을 유연하게 소화하도록 BigDecimal을 활용한 커스텀 SafeIntegerAdapter를 작성해 파서에 주입하고, 설정값 파싱 완료 전후 비교 및 URL 값 유효성 정규식 검증 레이어 도입",
         outcome:
@@ -574,7 +572,7 @@ export const projects: Project[] = ([
     period: "2024.12 - 현재",
     type: "Android Mobile",
     role: "Full-Stack 개인 프로젝트 (Android 클라이언트 + Next.js 백엔드 + 배포 파이프라인 전담)",
-    contribution: "100% 단독 기획·설계·개발",
+    contribution: "100% 단독 오너십 (기획·설계·릴리즈 결정, 초기 Android 이후 코드는 AI 에이전트 구현)",
     contributionBadge: "사이드 프로젝트",
     stack: [
       "Kotlin",
@@ -643,7 +641,7 @@ export const projects: Project[] = ([
       {
         title: "앱·서버를 연결한 구독 결제 및 영수증 검증",
         description:
-          "클라이언트에 민감 키를 노출하지 않고 BFF 서버를 통해 결제 영수증 위변조를 방지하는 결제 파이프라인",
+          "클라이언트에 민감 키를 노출하지 않고 BFF 서버에서 결제 영수증을 검증하는 결제 파이프라인",
         challenge:
           "클라이언트 단에서 직접 결제 결과를 신뢰할 경우 결제 우회(Tampering) 및 영수증 조작 등 보안 취약점 발생 위험 존재",
         solution:
@@ -818,7 +816,7 @@ export const projects: Project[] = ([
         solution:
           "shared 모듈에 Consumer 4탭(대시보드·필터·리포트·마이페이지, 미등록 대시보드 포함)과 Partner 4탭(업무·방문 관리·재고 관리·마이페이지) 내비게이션 그래프를 분리하고, Koin DI와 fixture 기반 필터 수명·리포트 도메인 로직을 구성",
         outcome:
-          ":shared:jvmTest와 :desktopApp:compileKotlin 통과 및 Galaxy S23 실기기·Wasm 웹 데모에서 전체 탭 전환 확인"
+          ":shared:jvmTest와 :desktopApp:compileKotlin 통과 및 Galaxy S23 실기기(로그인·지도)와 Wasm 웹 데모에서 Consumer·Partner 화면 전환 확인"
       },
       {
         title: "4단계 인라인 카메라 설정 위저드 및 플랫폼 브리지 분리",
@@ -889,14 +887,14 @@ export const projects: Project[] = ([
     background:
       "기존 Java 기반 현장 운영 앱(SmartSet)의 구조적 한계(XML UI, 단일 모듈, 직접 DB 접근)를 극복하고, 주요 현장 업무 흐름(설치·AS·검침·사진·지도)을 유지하면서 최신 아키텍처로 전환하기 위해 진행된 전면 리뉴얼 프로젝트",
     problem:
-      "수천 줄 단위의 액티비티 결합도를 해체하고, 서버의 SQLite 데이터를 Room 엔티티로 이관하면서 기존 현장 업무 흐름을 유지해야 하는 과제 존재",
+      "액티비티 계층에 결합된 레거시 구조를 해체하고, 서버의 SQLite 데이터를 Room 엔티티로 이관하면서 기존 현장 업무 흐름을 유지해야 하는 과제 존재",
     actions: [
       "app / presentation / domain / data 4개 모듈 분할 및 계층별 의존성 규칙 수립",
       "Orbit MVI 상태 관리 도입으로 화면 상태(State)와 비즈니스 UseCase 분리",
       "기존 N_NfcActivity 상속에 결합돼 있던 NFC 처리를 Hilt @Singleton(NfcModule)과 StateFlow(NfcResponse) 구독 구조로 분리",
       "SqliteToRoomImporter의 설치·AS·AS코드 테이블별 트랜잭션 구현 (서버 정보 교체는 별도 처리)",
       "소스 기준 Compose Screen 13개, ViewModel 8개, domain UseCase 인터페이스 26개, Room DAO 6개 구성",
-      "CameraX QR 스캔, Google Maps Compose 마커 클러스터링, 사진 압축 업로드 통합"
+      "CameraX QR 스캔, Google Maps Compose 지도, 사진 업로드 통합"
     ],
     result:
       "기존 주요 현장 업무 흐름을 유지하면서 최신 Android 아키텍처로 전환하여, 향후 기능 추가와 유지보수가 용이한 기반 확립",
@@ -923,7 +921,7 @@ export const projects: Project[] = ([
         description:
           "레거시 모놀리식 단일 모듈을 app, presentation, domain, data 4개 모듈로 분할하고 단방향 상태 흐름과 분리된 NFC 계층 구축",
         challenge:
-          "기존 Java 레거시 코드는 UI·DB 호출·비즈니스 로직과 NFC 송수신(N_NfcActivity)이 액티비티 계층에 수천 줄로 얽혀 있어 작은 수정에도 사이드 이펙트가 빈번히 발생하는 구조적 문제 존재",
+          "기존 Java 레거시 코드는 UI·DB 호출·비즈니스 로직과 NFC 송수신(N_NfcActivity)이 액티비티 계층에 얽혀 있어 작은 수정에도 사이드 이펙트가 빈번히 발생하는 구조적 문제 존재",
         solution:
           "계층별 단방향 의존성 규칙을 강제하고 Orbit MVI와 Hilt를 적용해 화면 상태와 UseCase를 격리\n화면 상속에 묶여 있던 NFC 송수신은 Hilt @Singleton(NfcManager·NfcRequest·NfcResponse)과 StateFlow 응답 구독 구조로 분리",
         outcome:
@@ -934,7 +932,7 @@ export const projects: Project[] = ([
         description:
           "원격 서버에서 다운로드된 레거시 SQLite 파일 데이터를 앱 내부 최신 Room 엔티티로 안전하게 이관",
         challenge:
-          "현장 단말 맵핑 데이터가 담긴 원시 SQLite 파일을 직접 다루는 과정에서 테이블 스키마 불일치 및 대량 데이터 변환 시 트랜잭션 롤백 문제 발생",
+          "현장 단말 맵핑 데이터가 담긴 원시 SQLite 파일을 직접 다루는 과정에서 테이블별 스키마를 Room 엔티티에 매핑하고 데이터 교체 경계를 정해야 하는 과제 존재",
         solution:
           "SqliteToRoomImporter에서 설치·AS·AS코드 테이블 교체에 각각 Room 트랜잭션을 적용하고 엔티티를 매핑\n서버 정보 삭제·삽입은 해당 트랜잭션 밖에서 별도 처리",
         outcome:
@@ -943,11 +941,11 @@ export const projects: Project[] = ([
       {
         title: "Google Maps Compose 및 CameraX 결합 현장 작업 흐름 통합",
         description:
-          "계량기 설치 위치 지도 클러스터링, QR 바코드 인식, 현장 설치 사진 압축 업로드 기능 통합",
+          "계량기 설치 위치 지도, QR 바코드 인식, 현장 설치 사진 업로드 기능 통합",
         challenge:
-          "지리 정보 표시와 대용량 사진 촬영/업로드 작업이 빈번한 현장 환경에서 메모리 누수(OOM) 및 백그라운드 작업 중단 위험 존재",
+          "설치 위치 확인, 단말 QR 인식, 사진 등록이 화면마다 흩어져 있어 현장 작업 흐름을 하나로 이어야 하는 과제 존재",
         solution:
-          "Google Maps Compose와 Marker 클러스터링을 적용하고, CameraX 촬영 이미지를 비동기로 압축하여 업로드 큐에서 순차 처리하도록 최적화",
+          "Google Maps Compose 지도, CameraX·ML Kit QR 스캔, 사진 업로드 화면을 Compose 화면 흐름으로 연결",
         outcome:
           "설치 위치 확인, 단말 QR 인식, 완공 사진 등록을 하나의 앱 흐름으로 통합하고 기존 앱과 병행 현장 검증 진행"
       }
@@ -978,10 +976,10 @@ export const projects: Project[] = ([
     highlights: [
       "Eclipse 기반 프로젝트를 Android Studio/Gradle 환경으로 이전 및 targetSdk 34 대응",
       "서버 응답 기반 AS 작업 순서 강제 제어로 현장 단말 재고 데이터 혼재 방지",
-      "NFC 프로토콜 클래스 50+ 개 확장 및 현장 Excel 로그 / 사진 촬영 경로 개선"
+      "NFC 프로토콜 클래스 50+ 개 유지·확장 및 현장 Excel 로그 / 사진 촬영 경로 개선"
     ],
     outcomes: [
-      "50~100명 규모의 전국 현장 설치/운영 인력이 사용하는 앱의 운영 지속성 확보",
+      "50~100명 규모의 현장 설치/운영 인력이 사용하는 앱의 운영 지속성 확보",
       "OS 버전 업그레이드와 단말 프로토콜 변경에 대응할 수 있는 운영 기반 마련"
     ],
     evidence: [
@@ -997,7 +995,7 @@ export const projects: Project[] = ([
     actions: [
       "Eclipse ➔ Android Studio / Gradle migration 및 compileSdk/targetSdk 34 대응",
       "서버 인증 응답 기반 AS 작업 순서 강제 제어 로직 구현",
-      "NTAG I2C NFC 프로토콜 송신 30+개 / 수신 20+개 패킷 클래스 확장",
+      "NTAG I2C NFC 프로토콜 송신 30+개 / 수신 20+개 패킷 클래스 유지·확장",
       "현장 사진 갤러리 및 Excel 로그 데이터 정합성 개선"
     ],
     result:
@@ -1006,7 +1004,7 @@ export const projects: Project[] = ([
       {
         label: "운영 사용자 규모",
         value: "50~100명",
-        description: "전국 현장 설치 및 AS 전담 인력 실운영"
+        description: "현장 설치 및 AS 전담 인력 실운영"
       },
       {
         label: "타깃 SDK 현대화",
@@ -1014,7 +1012,7 @@ export const projects: Project[] = ([
         description: "Eclipse ➔ Android Studio / Gradle 전환"
       },
       {
-        label: "NFC 프로토콜 확장",
+        label: "NFC 프로토콜 유지·확장",
         value: "50+ 개",
         description: "송신 30+개 / 수신 20+개 패킷 클래스"
       }
@@ -1063,8 +1061,8 @@ export const projects: Project[] = ([
     },
     period: "2026.06 - 현재",
     type: "On-Device AI",
-    role: "안티스푸핑 모델, Android 평가 앱 및 SDK 단독 개발",
-    contribution: "100% 단독 수행 (개념 공유 외 모델·평가 앱·SDK 설계 및 구현)",
+    role: "안티스푸핑 모델, Android 평가 앱 및 SDK 단독 담당",
+    contribution: "100% 단독 오너십 (개념 공유 외 데이터셋·실험·평가 기준·SDK 설계와 온디바이스 검증 결정, 코드는 AI 에이전트 구현)",
     contributionBadge: "100% 단독",
     stack: [
       "Keras/TensorFlow",
@@ -1142,21 +1140,20 @@ export const experiences: Experience[] = [
     period: "2025.04 - 현재",
     points: [
       "UBio-Vision: 자체 안티스푸핑 모델과 NPU 추론 구현\n12클래스 확장 검증셋 ACER 0.41%(NPU INT8, 2026-10-14), 과거 6클래스 단일 IR Validation 0.05%(07-23) 기록",
-      "UBio-N Face Pro: 일본 고객사향 단말 앱의 AIDL IPC, EAP-TLS 인증서 구성, JSON 파싱 방어, DB 암호화 전담 및 6차 릴리즈 납품 검수 통과",
+      "UBio-N Face Pro: 일본 고객사향 단말 앱의 AIDL IPC, EAP-TLS 인증서 구성, JSON 파싱 방어, DB 암호화 구현 및 6차 릴리즈 납품 검수 통과 (2인 공동 담당)",
       "Vision SDK/AAR(내부 Maven 0.2.1@aar)로 추론·세션 판정을 분리하고 회귀 테스트 확장 (2026-11-20 회사 기록: 220개 JVM 테스트 통과)\n제품 앱 기능 브랜치에 연동해 실기기 기본 동작 확인",
-      "기술 세미나 발표: 안티스푸핑 AI 모델·SDK 기술 소개(일본 고객사, 2026.11), 업무 자동화 도구 활용(기술연구소, 2026.05)",
-      "AI 도구 활용·사양 기반 개발(SDD)·위키 운영 방식을 정리한 22장 자료를 작성해 경영진에 제출 (2026.12)"
+      "기술 세미나 발표: 자체 안티스푸핑 AI 모델·SDK 기술 소개(일본 고객사, 2026.11)"
     ]
   },
   {
     company: "하이텍앤솔",
     domain: "수도 계량기 및 스마트 현장 단말 운영 솔루션",
-    role: "Android Developer / 선임",
+    role: "Android·펌웨어 개발자 / 선임",
     period: "2021.04 - 2025.04",
     points: [
       "SmartSet Renewal: Java 레거시 앱을 Kotlin, Jetpack Compose, 4모듈 Clean Architecture, Orbit MVI 구조로 전면 리뉴얼 및 13개 화면 구현",
-      "SmartSet: Eclipse 기반 프로젝트를 Android Studio/Gradle로 마이그레이션, targetSdk 34 대응 및 AS 작업 순서 강제 제어로 실물-전산 데이터 정합성 확보",
-      "NFC(NTAG I2C) 단말 프로토콜 50여 개 클래스 확장 및 50~100명 규모 전국 현장 설치 인력 운영 지원"
+      "SmartSet: Eclipse 기반 프로젝트를 Android Studio/Gradle로 마이그레이션, targetSdk 34 대응 및 AS 작업 순서 강제 제어로 실물-전산 데이터 정합성 개선",
+      "NFC(NTAG I2C) 단말 프로토콜 50여 개 클래스 유지·확장 및 50~100명 규모 현장 설치 인력 운영 지원"
     ]
   }
 ];
